@@ -1,0 +1,427 @@
+<html>
+
+<head>
+
+</style>
+
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="keywords" content="tours, safaris, accommodation, hikes, walks, adventures, sightseeing.">
+<meta name="description" content="Tours and Safaris in South Africa and southern africa">
+<meta name="GENERATOR" content="Microsoft FrontPage 6.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>Pole Pole Adventures &amp; Tours</title>
+
+
+</head>
+
+<body topmargin="0" leftmargin="0" rightmargin="0" bottommargin="0" link="#996600" vlink="#996600" alink="#996600" background="menus/canvas-piece.jpg">
+<div align="center">
+  <div align="left">
+	<table border="0" width="1274" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF">
+		<tr>
+			<td width="288" valign="top" bordercolor="#000000" style="border-left-width: 1px; border-right-style: solid; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px" background="menus/sand.jpg">
+			<table border="0" width="365" cellspacing="0" cellpadding="0" bordercolorlight="#996600" bordercolordark="#000000" bordercolor="#996600">
+				<tr>
+					<td>
+					<p align="center">
+					&nbsp;<p align="center">
+					<a title="Come visit Africa with me!" href="default.htm">
+					<img border="0" src="menus/Polepolemainlogo250wide.jpg" width="190" height="142"></a><p align="center">
+					&nbsp;</td>
+
+				</tr>
+				<tr>
+					<td>
+					<p></td>
+				</tr>
+				<tr>
+					<td>
+<head>
+<link href="magicscroll.css" rel="stylesheet" type="text/css" media="screen"/>
+<script src="magicscroll.js" type="text/javascript"></script>
+
+<script>
+    var callbacks = {
+        onReady: function () {
+            console.log('onReady', arguments[0]);
+        },
+        onStop: function () {
+            console.log('onStop', arguments[0]);
+        },
+        onItemHover: function () {
+            console.log('onItemHover', arguments[0]);
+        },
+        onItemOut: function () {
+            console.log('onItemOut', arguments[0]);
+        },
+        onMoveStart: function () {
+            console.log('onMoveStart', arguments[0]);
+        },
+        onMoveEnd: function () {
+            console.log('onMoveEnd', arguments[0]);
+        }
+    };
+
+    var MagicScrollOptions = {};
+    magicJS.extend(MagicScrollOptions, callbacks);
+
+    function isDefaultOption(o) {
+        return magicJS.$A(magicJS.$(o).byTag('option')).filter(function(opt){
+            return opt.selected && opt.defaultSelected;
+        }).length > 0;
+    }
+
+    function toOptionValue(v) {
+        if ( /^(true|false)$/.test(v) ) {
+            return 'true' === v;
+        }
+        if ( /^[0-9]{1,}$/i.test(v) ) {
+            return parseInt(v,10);
+        }
+        return v;
+    }
+
+    function makeOptions(optType) {
+        var  value = null, isDefault = true, newParams = Array(), newParamsS = '', options = {};
+        magicJS.$(magicJS.$A(magicJS.$(optType).getElementsByTagName("INPUT"))
+            .concat(magicJS.$A(magicJS.$(optType).getElementsByTagName('SELECT'))))
+            .forEach(function(param){
+                value = ('checkbox'==param.type) ? param.checked.toString() : param.value;
+
+                isDefault = ('checkbox'==param.type) ? value == param.defaultChecked.toString() :
+                    ('SELECT'==param.tagName) ? isDefaultOption(param) : value == param.defaultValue;
+
+                if ( null !== value && !isDefault) {
+                    options[param.name] = toOptionValue(value);
+                }
+        });
+
+        magicJS.extend(options, callbacks);
+        return options;
+    }
+
+    function updateScriptCode() {
+        var code = '&lt;script&gt;\nvar MagicScrollOptions = ';
+        code += JSON.stringify(MagicScrollOptions, null, 2).replace(/\"(\w+)\":/g,"$1:")+';';
+        code += '\n&lt;/script&gt;';
+
+        magicJS.$('app-code-sample-script').changeContent(code);
+    }
+
+    function updateInlineCode() {
+        var code = '&lt;div class="MagicScroll" data-options="';
+        code += JSON.stringify(MagicScrollOptions).replace(/\"(\w+)\":(?:\"([^"]+)\"|([^,}]+))(,)?/g, "$1: $2$3; ").replace(/\{([^{}]*)\}/,"$1").replace(/\s*$/,'');
+        code += '"&gt;';
+
+        magicJS.$('app-code-sample-inline').changeContent(code);
+    }
+
+    function applySettings() {
+        MagicScroll.stop('scroll-1');
+        MagicScrollOptions = makeOptions('params');
+        MagicScroll.start('scroll-1');
+        updateScriptCode();
+        updateInlineCode();
+        try {
+            prettyPrint();
+        } catch(e) {}
+    }
+
+</script>
+</head>
+
+
+
+
+<body background="menus/canvas-piece.jpg">
+
+<p align="center"><font face="Arial">Select an option - <font color="#FFFFFF">
+Seleccione una opcion</font></font></p>
+<p align="center"><font face="Arial" size="1">Use The mouse Wheel or Drag the 
+pictures<br>
+to advance the carousel and select your option</font></p>
+
+<p><div align="center">
+
+<div class="MagicScroll" align="center" data-options="width: 350; height: 180
+; speed: 1200; autoplay: 2500; mode: carousel; arrows: off; draggable: true; id=" >
+
+
+			<a href="tours.htm"><img srcset="../manywebbspics/polepolestart20small.jpg" src="../manywebbspics/polepolestart20small.jpg" /></a>
+            <a href="itineraries.htm"><img srcset="../manywebbspics/polepolestart9small.jpg" src="../manywebbspics/polepolestart9small.jpg" /></a>
+            <a href="toursoverseas.htm"><img srcset="../manywebbspics/polepolestart10small.jpg" src="../manywebbspics/polepolestart10small.jpg" /></a>
+            <a href="theguide.htm"><img srcset="../manywebbspics/polepolestart16small.jpg" src="../manywebbspics/polepolestart16small.jpg" /></a>
+            <a href="gallery.htm"><img srcset="../manywebbspics/polepolestart18small.jpg" src="../manywebbspics/polepolestart18small.jpg" /></a>
+            <a href="sathings.htm"><img srcset="../manywebbspics/polepolestart6small.jpg" src="../manywebbspics/polepolestart6small.jpg" /></a>
+            <a href="aboutus.htm"><img srcset="../manywebbspics/polepolestart24small.jpg" src="../manywebbspics/polepolestart24small.jpg" /></a>
+            <a href="contactus.htm"><img srcset="../manywebbspics/polepolestart14small.jpg" src="../manywebbspics/polepolestart14small.jpg" /></a>
+            <a href="stories.htm"><img srcset="../manywebbspics/polepolestart13small.jpg" src="../manywebbspics/polepolestart13small.jpg" /></a>
+            <a href="wildlife.htm"><img srcset="../manywebbspics/polepolestart22small.jpg" src="../manywebbspics/polepolestart22small.jpg" /></a>
+            <a href="big5.htm"><img srcset="../manywebbspics/polepolestart3small.jpg" src="../manywebbspics/polepolestart3small.jpg" /></a>
+            <a href="news.htm"><img srcset="../manywebbspics/polepolestart7small.jpg" src="../manywebbspics/polepolestart7small.jpg" /></a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScn56MntAmOaNPaqXMkUv50tqN0vYvLsxVTLIXBSjgd55Ivuw/viewform?usp=header"><img srcset="../manywebbspics/polepolestart4small.jpg" src="../manywebbspics/polepolestart4small.jpg" /></a>
+
+</div>
+
+<p align="center"><font face="Arial" size="1" color="#FFFFFF">Use la Rueda del Mouse o Mueva las fotos<br>
+para avanzar el carrusel y seleccionar su opcion</font></p>
+
+
+</body>
+					
+					</td>
+				</tr>
+				</table>
+			</td>
+			<td width="985" background="menus/canvas-piece.jpg" valign="top" bgcolor="#996600">
+			<div align="center">
+				&nbsp;<table border="3" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#808080" width="800" id="AutoNumber7" background="menus/sand.jpg" bordercolorlight="#C0C0C0">
+
+                <tr>
+
+                  <td width="100%" valign="top">
+
+                  <p align="center">
+
+					<br>
+
+					<br>
+					<font face="Arial" size="2"><a href="tourcv.pdf">
+					<font color="#FFFFFF">View My CV</font></a></font></p>
+
+					<p align="center"><b><font size="4" face="Arial">Marcos 
+
+					Solis-Peralta (Guide)&nbsp; </font></b>
+						<font color="#FFFFFF" size="2" face="Arial">
+					<a href="#spanish"><font color="#FFFFFF">Español</font></a></font></p>
+
+					<blockquote>
+
+						<p align="center"><b>
+						<span style="font-size: 11.0pt; line-height: 107%; font-family: Aptos,sans-serif">
+						Guide, husband, father, traveller, runner, adventurer, 
+						explorer.<br>
+						<font color="#FFFFFF">Guía, esposo, padre, viajero, 
+						corredor, aventurero, explorador.</font></span></b></p>
+						<p><font face="Arial Narrow">I was Born in Chile and 
+
+						emigrated to South Africa in 1981, which became my home, 
+
+						my Africa. I have been guiding for over 30 years.</font></p>
+
+						<p><font face="Arial Narrow">I have traveled 
+
+						extensively through South Africa, Swaziland, Lesotho, Namibia, 
+
+						Botswana, Kenya, Tanzania, and Zimbabwe and Kenya
+ 
+						in South America, which is my place of origin.</font></p>
+
+						<p><font face="Arial Narrow">I absolutely Love Africa 
+
+						and its people and cultures. I love experiencing the 
+
+						continent and its wonders, and I like the opportunity to 
+
+						show guests, what we have to offer in this wonderful 
+
+						place.</font></p>
+
+						<p><font face="Arial Narrow">I specialize in all 
+
+						kinds of outdoor and adventure activities, including: 
+
+						Hiking, River rafting, Walking Safaris, Canopy touring, 
+
+						Bungie jumping, Zip Line, Quad Biking, Horse Riding, Sky 
+						Diving, Shark Cage Diving, Snorkeling, you name it. I love them all.</font></p>
+
+						<p><font face="Arial Narrow">I have done most of the 
+
+						famous walks including Drakensberg, Blyde River, 
+
+						Tsitsikama trail, Otter Trail, Cederberg mountains, 
+
+						Former Ciskey, Fish river Canyon in Namibia.</font></p>
+						<p><font face="Arial Narrow">I have 
+
+						climbed many times Mount Kilimanjaro in Tanzania.<br>
+						I am also an 
+
+						experienced 4X4 driver, and can arrange 4X4 trips for guests 
+
+						that like to get completely away from everything. <br>
+						I have 
+
+						been to the highest peak in the Andes Mountain and I am 
+
+						a keen climber.</font></p>
+						<p><br>
+						<font face="Arial Narrow" color="#FFFFFF"><b>
+						<a name="spanish"></a></b>Nací en Chile y emigré a 
+						Sudáfrica en 1981, que se convirtió en mi hogar, mi 
+						África. Llevo más de 30 años trabajando como guía.<br>
+						<br>
+						He viajado extensamente por Sudáfrica, Suazilandia, 
+						Lesoto, Namibia, Botsuana, Kenia, Tanzania y Zimbabue, 
+						además de realizar viajes populares por Sudamérica, mi 
+						lugar de origen.<br>
+						<br>
+						Me apasiona África, su gente y sus culturas. Me encanta 
+						explorar el continente y sus maravillas, y me gusta la 
+						oportunidad de mostrar a los visitantes todo lo que este 
+						maravilloso lugar tiene para ofrecer.<br>
+						<br>
+						Me especializo en todo tipo de actividades al aire libre 
+						y de aventura, incluyendo: senderismo, rafting, safaris 
+						a pie, canopy, puenting, tirolesa, quads, equitación, 
+						paracaidismo, buceo con tiburones en jaula, snorkel, y 
+						mucho más. Me encantan todas.<br>
+						<br>
+						He recorrido la mayoría de las rutas de senderismo más 
+						famosas, como Drakensberg, el río Blyde, el sendero 
+						Tsitsikama, el sendero Otter, las montañas Cederberg, el 
+						antiguo Ciskey y el cañón del río Fish en Namibia.<br>
+						He escalado el Kilimanjaro en Tanzania en numerosas 
+						ocasiones.<br>
+						También soy conductor experimentado de vehículos 4x4 y 
+						puedo organizar excursiones en 4x4 para quienes deseen 
+						desconectar por completo.<br>
+						He estado en la cima más alta de la Cordillera de los 
+						Andes y soy un escalador entusiasta.</font></p>
+
+						<p align="center">
+
+						<font color="#FFFFFF">
+
+						<img border="0" src="images/theguide3.jpg" width="250" height="188"></font></p>
+
+						<p><font face="Arial Narrow">In South Africa, I know 
+
+						most of the tourist routes including: Panorama, Kruger 
+
+						Park, St Lucia, Durban, Golden Gate, Natal Drakensberg, Port 
+
+						Elizabeth, Garden Route, Cape Town and Winelands, 
+
+						Cederberg, West coast, Namaqualand, Richtersveld and 
+						much More. </font></p>
+						<p><font face="Arial Narrow">I know most of the 
+
+						routes in the countries I mentioned and I am not scared 
+
+						to try something new or places I have not been to.</font></p>
+						<p><font face="Arial Narrow">I have been involved 
+
+						with groups of people from 2 to 250, managing all 
+
+						aspects of the trips, including , accommodation, meals, 
+
+						travel arrangements and activities.</font></p>
+						<p><font face="Arial Narrow">I like to meet new 
+
+						people and have no problem dealing with whatever comes 
+
+						my way during a trip.</font></p>
+						<p>
+						<font face="Arial Narrow">I love Children and Having 
+						Fun with Them&nbsp;&nbsp;
+						</font></p>
+						<p><font face="Arial Narrow">Traveling is my passion 
+
+						and showing the continent is my hobby.</font></p>
+						<p><font face="Arial Narrow">I like to do my Tours in 
+
+						a relaxed, enjoyable and unforgettable manner (Polepole 
+						Style), with 
+
+						flexibility to allow for customization according to the 
+
+						guests needs and interests.</font></p>
+						<p><font face="Arial Narrow">On a more personal note, 
+						I am also a Dancer, teaching ballroom and Latino 
+						American dancing at our studio, and I am an Endurance Long distance runner, taking part 
+
+						in Ultra marathons and the like. Amongst my other 
+
+						talents I am a Photographer, an Artist and a Computer Technician. 
+						</font></p>
+						<p align="center"><b><font face="Arial Narrow" size="4">
+						See what guests say about the guide and their experience 
+						with him as a Guide</font></b></p>
+						<p align="center"><font face="Arial Narrow">
+						<a href="https://docs.google.com/spreadsheets/d/1suo8JeILKmc5iLYtr0BokX_CR0EvxTuXDRkN2dZpPNE/edit?usp=sharing">
+						<font color="#0000FF">
+						https://docs.google.com/spreadsheets/d/1suo8JeILKmc5iLYtr0BokX_CR0EvxTuXDRkN2dZpPNE/edit?usp=sharing</font></a></font></p>
+						<p>&nbsp;</p>
+						<p><font face="Arial Narrow">Follow all my other activities in (<a href="http://www.polepoleman.com"><font color="#000000">Polepoleman.com</font></a>) 
+						</font></p>
+						<p>
+						<font color="#FFFFFF" size="2" face="Arial">
+					<a href="#spanish"><font color="#FFFFFF">Español</font></a></font></p>
+						<p><font face="Arial Narrow" color="#FFFFFF">En 
+						Sudáfrica, conozco la mayoría de las rutas turísticas, 
+						incluyendo: Panorama, Parque Kruger, Santa Lucía, 
+						Durban, Golden Gate, Natal Drakensberg, Port Elizabeth, 
+						Ruta Jardín, Ciudad del Cabo y la región vinícola, 
+						Cederberg, la costa oeste, Namaqualand, Richtersveld y 
+						muchas más.<br>
+						Conozco la mayoría de las rutas en los países que 
+						mencioné y no me da miedo probar cosas nuevas o visitar 
+						lugares que no conozco.<br>
+						He trabajado con grupos de 2 a 250 personas, gestionando 
+						todos los aspectos de los viajes, incluyendo 
+						alojamiento, comidas, transporte y actividades.<br>
+						Me gusta conocer gente nueva y no tengo problema en 
+						adaptarme a cualquier imprevisto durante un viaje.<br>
+						Me encantan los niños y divertirme con ellos.<br>
+						Viajar es mi pasión y mostrar el continente es mi hobby.<br>
+						Me gusta realizar mis tours de una manera relajada, 
+						agradable e inolvidable (al estilo Polepole), con 
+						flexibilidad para personalizarlos según las necesidades 
+						e intereses de los clientes. En un plano más personal, 
+						también soy bailarín y enseño bailes de salón y 
+						latinoamericanos en nuestro estudio. Además, soy 
+						corredor de larga distancia y participo en 
+						ultramaratones y otras pruebas similares. Entre mis 
+						otros talentos, soy fotógrafo, artista y técnico 
+						informático.<br>
+						<br>
+						Sigue todas mis actividades en Polepoleman.com.</font></p>
+						<p align="center">&nbsp;&nbsp;
+
+						<img border="0" src="images/theguide2.jpg" width="200" height="264">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						<img border="0" src="images/theguide1.jpg" width="151" height="184" align="middle"><b><font face="Arial Narrow" color="#FFFFFF"><br>
+						My motto is: &quot; Life is 
+
+						too precious to waste it, I will enjoy it at its 
+
+						fullest&quot;</font></b></p>
+						<p align="center"><b>
+						<font face="Arial Narrow" color="#FFFFFF">Mi lema es: 
+						&quot;La vida es demasiado valiosa para desperdiciarla, la 
+						disfrutaré al máximo&quot;.</font></b></p>
+						<p align="center"><font face="Arial" size="2">
+						<a href="theguide.htm"><font color="#FFFFFF">Back to 
+						the Top of the Page</font></a></font></p>
+
+						<p align="center">&nbsp;</p>
+
+					</blockquote>
+
+					</td>
+
+                </tr>
+
+              </table>
+
+  			</div>
+			</td>
+		</tr>
+	</table>
+	</div></div>
+
+</body>
+
+</html>

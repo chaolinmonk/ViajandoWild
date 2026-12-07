@@ -1,0 +1,41 @@
+﻿
+> polepole-africa@1.0.0 build
+> next build
+
+   Ôû▓ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ Ô£ô Compiled successfully in 2.6s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/11) ...
+   Generating static pages (2/11) 
+   Generating static pages (5/11) 
+   Generating static pages (8/11) 
+ Ô£ô Generating static pages (11/11)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS  Revalidate  Expire
+Ôöî Ôùï /                                      128 B         114 kB          1m      1y
+Ôö£ Ôùï /_not-found                            133 B         103 kB          1m      1y
+Ôö£ Ôùï /contacto                              558 B         112 kB          1m      1y
+Ôö£ Ôùï /galeria                             3.87 kB         115 kB          1m      1y
+Ôö£ Ôùï /itinerario                            133 B         103 kB          1m      1y
+Ôö£ Ôùï /robots.txt                            133 B         103 kB
+Ôö£ Ôùï /sitemap.xml                           133 B         103 kB          1m      1y
+Ôö£ Ôùï /sobre-el-guia                         558 B         112 kB          1m      1y
+Ôö£ Ôùï /viajes                                561 B         112 kB          1m      1y
+Ôö£ ãÆ /viajes/[slug]                         561 B         112 kB
+Ôö£ ãÆ /viajes/[slug]/itinerario              561 B         112 kB
+Ôöö ÔùÅ /viajes/[slug]/itinerario/[day]        128 B         114 kB
++ First Load JS shared by all             103 kB
+  Ôö£ chunks/255-73938ce8a8eac1ad.js       46.6 kB
+  Ôö£ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  Ôöö other shared chunks (total)          1.99 kB
+
+
+Ôùï  (Static)   prerendered as static content
+ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ãÆ  (Dynamic)  server-rendered on demand
+

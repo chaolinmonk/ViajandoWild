@@ -1,0 +1,55 @@
+{
+  "name": "Marcos Solis-Peralta",
+  "role": "Guía turístico · Sudáfrica y el sur de África",
+  "heroImage": "/images/guia/marcos-hero.jpg",
+  "heroAlt": "Marcos Solis-Peralta, guía turístico en Sudáfrica",
+  "photos": [
+    {
+      "src": "/images/guia/marcos-1.jpg",
+      "alt": "Marcos Solis-Peralta durante una salida al aire libre",
+      "caption": "Más de 30 años acompañando viajeros por África"
+    },
+    {
+      "src": "/images/guia/marcos-2.jpg",
+      "alt": "Marcos Solis-Peralta en una ruta de senderismo",
+      "caption": "Senderismo y actividades de aventura"
+    },
+    {
+      "src": "/images/guia/marcos-3.jpg",
+      "alt": "Marcos Solis-Peralta, retrato del guía",
+      "caption": "Guía, explorador y amante de África"
+    }
+  ],
+  "lead": "África, desde la experiencia de quien la conoce.",
+  "story": [
+    "Marcos Solis-Peralta ha desarrollado gran parte de su vida en Sudáfrica y ha recorrido distintos destinos del continente africano. Su experiencia como guía le permite acompañar a los viajeros en experiencias que combinan naturaleza, cultura, aventura y conocimiento local.",
+    "Nació en Chile y emigró a Sudáfrica en 1981, país que se convirtió en su hogar. Según su biografía publicada, cuenta con más de 30 años de experiencia trabajando como guía.",
+    "Ha viajado extensamente por Sudáfrica, Esuatini (Swazilandia), Lesoto, Namibia, Botsuana, Kenia, Tanzania, Zimbabue y Sudamérica, su lugar de origen. Conoce la mayoría de las rutas turísticas del sur de África, entre ellas la Ruta Panorama, el Parque Kruger, la Ruta Jardín y Ciudad del Cabo.",
+    "Se especializa en actividades al aire libre y de aventura: senderismo, safaris a pie, rafting, tirolesa, canopy, equitación y conducción 4x4. Ha recorrido rutas emblemáticas como Drakensberg, el cañón del río Blyde, el sendero Tsitsikamma y el cañón del río Fish en Namibia, y ha escalado el Kilimanjaro en Tanzania en varias ocasiones.",
+    "Ha trabajado con grupos de 2 a 250 personas, gestionando todos los aspectos de los viajes: alojamiento, comidas, transporte y actividades. Su estilo busca que cada viaje sea una experiencia cercana, flexible y memorable, disfrutando cada destino sin apuros.",
+    "En un plano más personal, también es bailarín y enseña bailes de salón y latinoamericanos, es corredor de larga distancia y participa en ultramaratones, además de fotógrafo y artista."
+  ],
+  "languages": ["Español", "Inglés", "Afrikáans"],
+  "style": "Polepole Style: un ritmo relajado, flexible y personalizado, con espacio para adaptar cada jornada a los intereses de los viajeros.",
+  "motto": "La vida es demasiado valiosa para desperdiciarla: la disfrutaré al máximo.",
+  "experience": [
+    { "label": "Años como guía", "value": "+30" },
+    { "label": "Idiomas", "value": "3" },
+    { "label": "Grupos atendidos", "value": "2 a 250" },
+    { "label": "Países recorridos", "value": "9+" }
+  ],
+  "activities": [
+    "Safaris y observación de vida salvaje",
+    "Senderismo y caminatas por rutas naturales",
+    "Conducción de vehículos 4x4 y excursiones fuera de ruta",
+    "Tours culturales e históricos en ciudades",
+    "Experiencias gastronómicas y encuentros locales",
+    "Planificación integral: alojamiento, comidas, transporte y actividades"
+  ],
+  "cvUrl": "https://viajandowild.cl/cv marcos.pdf",
+  "_fuente": "Información biográfica redactada propia; datos de contacto: hermana Marilyn Solis, Chile +56 9 3400 3592.",
+  "_pendiente_de_confirmacion": [
+    "Fotografías definitivas del guía",
+    "Formación y registro profesional: no se publican números de licencia ni datos privados"
+  ]
+}

@@ -1,0 +1,4218 @@
+# project-snapshot
+# Generated: 2026-12-07T16:43:13.715Z
+# Root: C:\Users\solis\Desktop\viajandoWild\src
+
+=== app\contacto\page.tsx ===
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import { IconMail, IconPhone, IconPin, IconCalendar, IconCompass } from "@/components/icons";
+import { WhatsAppIcon } from "@/components/Footer";
+import { getContent } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Contacto",
+  description:
+    "Contacta con ViajandoWild: WhatsApp, correo electrónico y consulta de cotización para viajes privados por África con guía en español.",
+  alternates: { canonical: "/contacto" },
+  openGraph: {
+    title: "Contacto | ViajandoWild",
+    description: "Cuéntanos tu viaje soñado por África y preparamos una cotización personalizada.",
+  },
+};
+
+const PASOS = [
+  {
+    icon: "chat",
+    title: "Escríbenos por WhatsApp",
+    text: "Cuéntanos qué destinos te interesan, tus fechas aproximadas y cuántos viajan.",
+  },
+  {
+    icon: "compass",
+    title: "Diseñamos tu itinerario",
+    text: "Proponemos un recorrido a medida: duración, alojamientos, actividades y ritmo del viaje.",
+  },
+  {
+    icon: "calendar",
+    title: "Confirmas y viajas",
+    text: "Ajustamos los detalles contigo y te acompañamos durante toda la experiencia, en español.",
+  },
+];
+
+export default async function ContactoPage() {
+  const { settings } = await getContent();
+  const wa = waLink(WA_MESSAGES.quote, settings.whatsappNumber);
+
+  const contactItems = [
+    {
+      icon: <WhatsAppIcon className="h-5 w-5" />,
+      label: "WhatsApp",
+      value: settings.whatsappDisplay,
+      href: wa,
+      note: "Respuesta rápida · consultas y cotizaciones",
+      external: true,
+    },
+    {
+      icon: <IconMail className="h-5 w-5" />,
+      label: "Correo electrónico",
+      value: settings.email,
+      href: `mailto:${settings.email}`,
+      note: "Para documentos o consultas detalladas",
+      external: false,
+    },
+    {
+      icon: <IconPin className="h-5 w-5" />,
+      label: "Base de operaciones",
+      value: "Sudáfrica",
+      href: null,
+      note: "Viajes por Sudáfrica y el sur de África",
+      external: false,
+    },
+  ];
+
+  return (
+    <>
+      <PageHero
+        image="/images/gallery/atecer-cabo.jpg"
+        alt="Atardecer sobre la costa de Sudáfrica"
+        eyebrow="Contacto"
+        title="Cuéntanos tu viaje soñado"
+        description="Sin compromiso: escríbenos por WhatsApp y conversamos sobre fechas, destinos y el tipo de experiencia que buscas."
+        height="md"
+        priority
+      >
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-light">
+          Escribir por WhatsApp
+        </a>
+      </PageHero>
+
+      {/* Datos de contacto */}
+      <section className="section bg-cream">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Hablemos"
+            title="Estamos al otro lado"
+            description="Elige el canal que te resulte más cómodo. Toda la comunicación puede hacerse en español."
+          />
+
+          <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {contactItems.map((c, i) => (
+              <Reveal key={c.label} delay={i * 70}>
+                <div className="flex h-full flex-col rounded-2xl border border-forest-800/10 bg-white p-7 transition hover:-translate-y-1 hover:shadow-soft">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-sand-200 text-forest-700">
+                    {c.icon}
+                  </span>
+                  <p className="mt-5 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-olive-600">
+                    {c.label}
+                  </p>
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      target={c.external ? "_blank" : undefined}
+                      rel={c.external ? "noopener noreferrer" : undefined}
+                      className="mt-2 font-display text-xl text-forest-900 underline-offset-4 transition hover:underline"
+                    >
+                      {c.value}
+                    </a>
+                  ) : (
+                    <p className="mt-2 font-display text-xl text-forest-900">{c.value}</p>
+                  )}
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.note}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* CTA principal */}
+          <Reveal delay={140}>
+            <div className="mt-8 overflow-hidden rounded-3xl bg-forest-900">
+              <div className="grid gap-8 p-8 sm:p-10 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-8">
+                  <h2 className="display-title text-2xl text-white sm:text-3xl">
+                    Solicita tu cotización personalizada
+                  </h2>
+                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-sand-200/85 sm:text-base">
+                    {settings.priceNote}
+                  </p>
+                </div>
+                <div className="lg:col-span-4 lg:text-right">
+                  <a
+                    href={wa}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn inline-flex gap-3 bg-[#25D366] px-7 py-4 text-base font-semibold text-forest-950 transition hover:brightness-95"
+                  >
+                    <WhatsAppIcon className="h-5 w-5" />
+                    Cotizar por WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Cómo funciona */}
+      <section className="section bg-sand-100">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Cómo funciona"
+            title="Tres pasos sencillos"
+            align="center"
+          />
+
+          <ol className="mt-11 grid gap-6 lg:grid-cols-3">
+            {PASOS.map((p, i) => (
+              <Reveal key={p.title} delay={i * 80} as="li">
+                <div className="h-full rounded-2xl border border-forest-800/10 bg-white p-7">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-forest-800 font-display text-lg text-sand-100">
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-5 font-display text-xl text-forest-900">{p.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{p.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Preguntas rápidas */}
+      <section className="section bg-cream">
+        <div className="container-page grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              eyebrow="Antes de escribir"
+              title="Información útil"
+              description="Estos son los puntos que solemos consultar para preparar una primera propuesta."
+            />
+          </div>
+
+          <div className="lg:col-span-7">
+            <ul className="space-y-4">
+              {[
+                {
+                  icon: <IconCalendar className="h-5 w-5" />,
+                  t: "Fechas aproximadas",
+                  d: "Aunque no tengas fechas fijas, un mes aproximado nos ayuda a proponerte opciones reales.",
+                },
+                {
+                  icon: <IconCompass className="h-5 w-5" />,
+                  t: "Destinos de interés",
+                  d: "Safaris, ciudades, costa, montaña o una combinación: dinos qué te ilusiona.",
+                },
+                {
+                  icon: <IconPin className="h-5 w-5" />,
+                  t: "Número de viajeros",
+                  d: "El viaje es privado, así que el grupo define el vehículo y los alojamientos.",
+                },
+              ].map((q, i) => (
+                <Reveal key={q.t} delay={i * 60} as="li">
+                  <div className="flex gap-4 rounded-2xl border border-forest-800/10 bg-white p-6">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sand-200 text-forest-700">
+                      {q.icon}
+                    </span>
+                    <div>
+                      <p className="font-display text-lg text-forest-900">{q.t}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{q.d}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+
+            <Reveal delay={180}>
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary mt-7 w-full sm:w-auto"
+              >
+                Empezar una conversación
+              </a>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+
+=== app\galeria\page.tsx ===
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import GalleryExplorer from "@/components/GalleryExplorer";
+import WhatsAppCTA from "@/components/WhatsAppCTA";
+import { getContent } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Galería de fotografías",
+  description:
+    "Galería de fotografías de Sudáfrica y el sur de África: vida salvaje, paisajes, costas, ciudades, cultura y gastronomía, con buscador y filtros.",
+  alternates: { canonical: "/galeria" },
+  openGraph: {
+    title: "Galería de fotografías | ViajandoWild",
+    description: "Safaris, paisajes, costas y ciudades del sur de África, fotograma a fotograma.",
+  },
+};
+
+export default async function GaleriaPage() {
+  const { settings, gallery, galleryCategories } = await getContent();
+  const wa = waLink(WA_MESSAGES.gallery, settings.whatsappNumber);
+
+  return (
+    <>
+      <PageHero
+        image="/images/gallery/sud-africa-hero.jpg"
+        alt="Elefantes en un punto de agua del Parque Kruger"
+        eyebrow="Galería"
+        title="África, fotograma a fotograma"
+        description="Vida salvaje, paisajes, costas, ciudades, cultura y gastronomía recogidos en el camino. Usa el buscador y los filtros para explorar."
+        height="md"
+        priority
+      />
+
+      <section className="section bg-cream">
+        <div className="container-page">
+          <GalleryExplorer images={gallery} categories={galleryCategories} />
+        </div>
+      </section>
+
+      <WhatsAppCTA
+        url={wa}
+        title="¿Te ha llamado la atención alguna foto?"
+        text="Escríbenos y te contamos en qué parte del viaje podrías vivir esa experiencia."
+        label="Consultar por WhatsApp"
+      />
+    </>
+  );
+}
+
+
+=== app\globals.css ===
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   ViajandoWild — sistema visual
+   Paleta inspirada en África: verde bosque, oliva, arena, tierra.
+---------------------------------------------------------------- */
+@theme {
+  --color-forest-950: #0a1a11;
+  --color-forest-900: #0e2417;
+  --color-forest-800: #14301f;
+  --color-forest-700: #1c4030;
+  --color-forest-600: #2a5540;
+
+  --color-olive-700: #4f5c34;
+  --color-olive-600: #647246;
+  --color-olive-500: #7c8c5a;
+  --color-olive-400: #9aa878;
+
+  --color-sand-100: #f7f2e8;
+  --color-sand-200: #efe7d8;
+  --color-sand-300: #e3d8c3;
+  --color-sand-400: #d3c4a8;
+
+  --color-cream: #fbf8f2;
+  --color-earth-700: #5c4433;
+  --color-earth-600: #7a5c44;
+  --color-earth-500: #8a6a4b;
+
+  --color-ink: #1b1a17;
+  --color-ink-soft: #4a473f;
+
+  /* --font-playfair / --font-body los inyecta next/font desde el layout */
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-soft: 0 18px 50px -24px rgba(20, 48, 31, 0.35);
+  --shadow-card: 0 24px 60px -32px rgba(14, 36, 23, 0.45);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-forest-800);
+    color: var(--color-sand-100);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-olive-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .display-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.28em];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.875rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    background-color: var(--color-forest-800);
+    color: var(--color-sand-100);
+    transition: all 0.3s ease;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-forest-700);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.875rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    border: 1px solid rgba(20, 48, 31, 0.3);
+    color: var(--color-forest-800);
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover {
+    border-color: var(--color-forest-800);
+    background-color: var(--color-forest-800);
+    color: var(--color-sand-100);
+  }
+
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.875rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    background-color: var(--color-sand-100);
+    color: var(--color-forest-900);
+    transition: all 0.3s ease;
+  }
+  .btn-light:hover {
+    background-color: #ffffff;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-ghost-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.875rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    transition: all 0.3s ease;
+  }
+  .btn-ghost-light:hover {
+    background-color: #ffffff;
+    color: var(--color-forest-900);
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-[0_20px_60px_-40px_rgba(14,36,23,0.6)];
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .prose-balance p + p,
+  .prose-balance .reveal + .reveal {
+    margin-top: 1.1em;
+  }
+}
+
+/* Animaciones al desplazarse (respetan preferencias del sistema) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Barra de scroll sutil en la galería */
+.scrollbar-subtle::-webkit-scrollbar {
+  height: 8px;
+}
+.scrollbar-subtle::-webkit-scrollbar-thumb {
+  background: #d3c4a8;
+  border-radius: 999px;
+}
+
+
+=== app\itinerario\page.tsx ===
+import { redirect } from "next/navigation";
+import { getMainPackage } from "@/lib/content";
+
+export const revalidate = 60;
+
+/** El itinerario sin prefijo redirige al paquete publicado principal. */
+export default async function ItinerarioRoot() {
+  const pkg = await getMainPackage();
+  redirect(pkg ? `/viajes/${pkg.slug}/itinerario` : "/viajes");
+}
+
+
+=== app\layout.tsx ===
+import type { Metadata, Viewport } from "next";
+import { Playfair_Display, Inter } from "next/font/google";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { getContent } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+export const revalidate = 60;
+
+const SITE_URL = "https://viajandowild.cl";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getContent();
+  const url = SITE_URL;
+
+  return {
+    metadataBase: new URL(url),
+    title: {
+      default: "ViajandoWild | Viajes privados y personalizados por África",
+      template: "%s | ViajandoWild",
+    },
+    description:
+      "Viajes privados por África con guía hispanohablante: safaris, naturaleza, cultura y experiencias personalizadas en Sudáfrica, organizadas de principio a fin.",
+    keywords: [
+      "viajes a Sudáfrica en español",
+      "safari Sudáfrica",
+      "safari privado África",
+      "guía turístico español Sudáfrica",
+      "viajes personalizados África",
+      "Parque Kruger",
+      "Ruta Panorama Sudáfrica",
+      "tour Ciudad del Cabo",
+    ],
+    openGraph: {
+      type: "website",
+      locale: "es_ES",
+      url,
+      siteName: settings.brandName,
+      title: "ViajandoWild | Viajes privados por África",
+      description:
+        "Descubre África a tu ritmo: viajes privados y personalizados con guía en español.",
+      images: [{ url: "/images/hero/og-cover.jpg", width: 1200, height: 630, alt: "Safari al atardecer en África" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "ViajandoWild | Viajes privados por África",
+      description: "Safaris y experiencias privadas por África con guía en español.",
+      images: ["/images/hero/og-cover.jpg"],
+    },
+    robots: { index: true, follow: true },
+    alternates: { canonical: url },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#0e2417",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { settings } = await getContent();
+  const wa = waLink(WA_MESSAGES.general, settings.whatsappNumber);
+
+  // Obtener idioma de localStorage solo en el cliente (al recargar la página)
+  const storedLang = typeof window !== "undefined" ? localStorage.getItem("viajandowild-lang") : "es";
+  const currentLang = storedLang === "en" ? "en" : "es";
+
+  return (
+    <html lang={currentLang} className={`${playfair.variable} ${inter.variable}`}>
+      <body className="min-h-screen antialiased">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-forest-800 focus:px-5 focus:py-3 focus:text-sm focus:text-white"
+        >
+          Saltar al contenido
+        </a>
+        <Header lang={currentLang} />
+        <main id="contenido">
+          {children}
+        </main>
+        <Footer settings={settings} />
+        <WhatsAppFloat url={wa} />
+        <script
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "TravelAgency",
+            name: settings.brandName,
+            description: settings.description,
+            url: SITE_URL,
+            email: settings.email,
+            telephone: settings.whatsappDisplay,
+            areaServed: ["South Africa"],
+            knowsLanguage: ["es", "en"],
+            founder: { "@type": "Person", name: "Marcos Solis-Peralta", jobTitle: "Guía turístico" },
+            offers: {
+              "@type": "Offer",
+              description: "Viajes privados y personalizados por África. Precio bajo consulta.",
+              priceCurrency: "USD",
+              price: "0",
+            },
+          }) }}
+        />
+      </body>
+    </html>
+  );
+}
+
+=== app\not-found.tsx ===
+import Link from "next/link";
+import { getContent } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+
+export const metadata = {
+  title: "Página no encontrada",
+  robots: { index: false },
+};
+
+export default async function NotFound() {
+  let wa = waLink(WA_MESSAGES.general);
+  try {
+    const { settings } = await getContent();
+    wa = waLink(WA_MESSAGES.general, settings.whatsappNumber);
+  } catch {
+    // sin contenido disponible: se usa el número por defecto
+  }
+
+  return (
+    <section className="flex min-h-[70vh] items-center bg-cream">
+      <div className="container-page py-24 text-center">
+        <p className="eyebrow justify-center text-olive-600">
+          <span className="h-px w-8 bg-olive-600/60" />
+          Error 404
+        </p>
+        <h1 className="display-title mx-auto mt-5 max-w-2xl text-4xl text-forest-900 sm:text-5xl">
+          Esta página se ha perdido en la sabana
+        </h1>
+        <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-ink-soft">
+          La dirección que buscas no existe o ha cambiado. Puedes volver al inicio o explorar
+          nuestros viajes.
+        </p>
+
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <Link href="/" className="btn-primary">
+            Volver al inicio
+          </Link>
+          <Link href="/viajes" className="btn-outline">
+            Ver los viajes
+          </Link>
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline"
+          >
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+=== app\page.tsx ===
+import Image from "next/image";
+import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import WhatsAppCTA from "@/components/WhatsAppCTA";
+import PhotoMosaic from "@/components/PhotoMosaic";
+import {
+  IconArrowRight,
+  IconCompass,
+  IconCulture,
+  IconMountain,
+  IconPlane,
+  IconPrivate,
+  IconSafari,
+} from "@/components/icons";
+import { getContent, getMainPackage } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+import type { GalleryImage } from "@/types";
+
+export const revalidate = 60;
+
+const VALUE_CARDS = [
+  {
+    icon: "safari",
+    title: "Safaris y vida salvaje",
+    text: "Observación de animales en parques como Kruger, con tiempo para detenerse y disfrutar cada encuentro.",
+  },
+  {
+    icon: "nature",
+    title: "Naturaleza y paisajes",
+    text: "Costas, bosques, montañas y rutas panorámicas: la geografía de África en primera persona.",
+  },
+  {
+    icon: "culture",
+    title: "Cultura e historia",
+    text: "Ciudades con historia, barrios con identidad y lugares que explican el pasado del continente.",
+  },
+  {
+    icon: "private",
+    title: "Viajes privados y personalizados",
+    text: "Vehículo privado, ritmo propio y un itinerario que se adapta a quienes viajan.",
+  },
+] as const;
+
+const WHY_US = [
+  { title: "Experiencia en destinos africanos", text: "Más de 30 años conociendo rutas, paisajes y realidades del sur de África." },
+  { title: "Atención personalizada", text: "Cada viaje se diseña según los intereses, el ritmo y las fechas de cada grupo." },
+  { title: "Acompañamiento de un guía", text: "Un guía presente durante todo el recorrido, no solamente en algunos tramos." },
+  { title: "Transporte y alojamiento organizados", text: "Vuelos regionales, traslados privados y hoteles coordinados de principio a fin." },
+  { title: "Experiencias culturales y naturales", text: "Ciudades históricas, reservas naturales, safaris y encuentros locales." },
+  { title: "Comunicación en español", text: "Toda la información, las explicaciones y la atención en tu idioma." },
+];
+
+function FeatureIcon({ name, className = "h-6 w-6" }: { name: string; className?: string }) {
+  switch (name) {
+    case "safari":
+      return <IconSafari className={className} />;
+    case "nature":
+      return <IconMountain className={className} />;
+    case "culture":
+      return <IconCulture className={className} />;
+    case "private":
+      return <IconPrivate className={className} />;
+    case "plane":
+      return <IconPlane className={className} />;
+    default:
+      return <IconCompass className={className} />;
+  }
+}
+
+export default async function HomePage() {
+  const [content, pkg] = await Promise.all([getContent(), getMainPackage()]);
+  const { settings, guide, gallery } = content;
+  const wa = waLink(WA_MESSAGES.general, settings.whatsappNumber);
+
+  const featured: GalleryImage[] = gallery.slice(0, 6);
+
+  return (
+    <>
+      {/* ---------------------------------------------------- HERO */}
+      <section className="relative isolate flex min-h-[92vh] items-end overflow-hidden sm:min-h-[100vh]">
+        <Image
+          src="/images/hero/hero-savanna.jpg"
+          alt="Elefantes en la sabana africana al atardecer"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+          quality={85}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-950/95 via-forest-950/55 to-forest-950/40" />
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(10,26,17,0.85)_0%,rgba(10,26,17,0.35)_45%,transparent_75%)]" />
+
+        <div className="container-page relative z-10 pb-20 pt-36 sm:pb-28 sm:pt-44">
+          <Reveal>
+            <p className="eyebrow text-olive-400">
+              <span className="h-px w-10 bg-olive-400/70" />
+              Viajes privados por África · guía en español
+            </p>
+          </Reveal>
+
+          <Reveal delay={90}>
+            <h1 className="display-title mt-6 max-w-4xl text-[2.6rem] leading-[1.05] text-white sm:text-6xl lg:text-[4.6rem]">
+              Descubre África.
+              <span className="block italic text-sand-200">Vive una experiencia inolvidable.</span>
+            </h1>
+          </Reveal>
+
+          <Reveal delay={180}>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-sand-200/90 sm:text-lg">
+              Viajes privados y personalizados por África, acompañados por un guía con experiencia y
+              atención en español.
+            </p>
+          </Reveal>
+
+          <Reveal delay={260}>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link
+                href={pkg ? `/viajes/${pkg.slug}` : "/viajes"}
+                className="btn-light group px-8 py-4 text-base"
+              >
+                Descubrir el viaje
+                <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-light px-8 py-4 text-base"
+              >
+                Consultar por WhatsApp
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={340}>
+            <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-6 border-t border-white/15 pt-8 sm:grid-cols-4">
+              {[
+                { t: "12 días", d: "de recorrido" },
+                { t: "6 destinos", d: "principales" },
+                { t: "100% privado", d: "vehículo propio" },
+                { t: "En español", d: "durante todo el viaje" },
+              ].map((s) => (
+                <div key={s.t}>
+                  <dt className="font-display text-2xl text-white sm:text-3xl">{s.t}</dt>
+                  <dd className="mt-1 text-xs uppercase tracking-[0.16em] text-sand-300/75">{s.d}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+
+        <div className="absolute bottom-6 right-6 hidden flex-col items-center gap-2 text-sand-300/70 lg:flex">
+          <span className="text-[0.6rem] uppercase tracking-[0.3em]">scroll</span>
+          <span className="h-14 w-px bg-gradient-to-b from-sand-300/70 to-transparent" />
+        </div>
+      </section>
+
+      {/* ------------------------------------- 2. LA EXPERIENCIA */}
+      <section className="section bg-cream">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="La experiencia"
+            title="África se vive, no solamente se visita."
+            description="Descubre paisajes extraordinarios, ciudades llenas de historia, reservas naturales y encuentros inolvidables con la vida salvaje. Cada viaje está diseñado para disfrutar África de una manera cercana, personalizada y acompañada."
+          />
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {VALUE_CARDS.map((c, i) => (
+              <Reveal key={c.title} delay={i * 80}>
+                <article className="group h-full rounded-2xl border border-forest-800/10 bg-white p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-forest-700/30 hover:shadow-soft">
+                  <span className="grid h-13 w-13 place-items-center rounded-full bg-sand-200 text-forest-700 transition-colors duration-500 group-hover:bg-forest-800 group-hover:text-sand-100">
+                    <FeatureIcon name={c.icon} />
+                  </span>
+                  <h3 className="mt-6 font-display text-xl text-forest-900">{c.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.text}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --------------------------------------- 3. VIAJE DESTACADO */}
+      {pkg && (
+        <section className="section relative overflow-hidden bg-sand-100">
+          <div className="container-page">
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <Reveal className="relative">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-card sm:aspect-[5/4] lg:aspect-[4/5]">
+                  <Image
+                    src={pkg.heroImage}
+                    alt={pkg.heroAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-5 -right-3 hidden rounded-2xl bg-forest-800 px-6 py-4 text-sand-100 shadow-soft sm:block lg:-right-8">
+                  <p className="text-[0.62rem] uppercase tracking-[0.24em] text-olive-400">Salida</p>
+                  <p className="mt-1 font-display text-lg">{pkg.startCity}</p>
+                  <p className="mt-2 text-[0.62rem] uppercase tracking-[0.24em] text-olive-400">Regreso</p>
+                  <p className="mt-1 font-display text-lg">{pkg.endCity}</p>
+                </div>
+              </Reveal>
+
+              <div>
+                <SectionHeading
+                  eyebrow="Viaje destacado"
+                  title={pkg.name}
+                  description={pkg.subtitle}
+                />
+
+                <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-forest-800/10 pt-7 sm:grid-cols-3">
+                  {[
+                    { t: "Duración", d: pkg.duration },
+                    { t: "Tipo de viaje", d: pkg.travelType },
+                    { t: "Transporte", d: pkg.transport },
+                    { t: "Guía", d: `Acompañamiento en ${pkg.guideLanguage.toLowerCase()}` },
+                    { t: "Inicio", d: pkg.startCity },
+                    { t: "Final", d: pkg.endCity },
+                  ].map((s) => (
+                    <div key={s.t}>
+                      <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-olive-600">
+                        {s.t}
+                      </dt>
+                      <dd className="mt-1.5 text-sm font-medium text-forest-900">{s.d}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="mt-8">
+                  <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-olive-600">
+                    Recorrido
+                  </p>
+                  <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-forest-800">
+                    {pkg.destinations.map((d, i) => (
+                      <li key={d} className="flex items-center gap-2">
+                        <span className="rounded-full bg-white px-3.5 py-1.5 text-[0.78rem] font-medium shadow-[0_10px_30px_-24px_rgba(14,36,23,0.9)]">
+                          {d}
+                        </span>
+                        {i < pkg.destinations.length - 1 && (
+                          <span className="text-olive-500" aria-hidden>
+                            →
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Link href={`/viajes/${pkg.slug}/itinerario`} className="btn-primary group">
+                    Explorar itinerario completo
+                    <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <Link href={`/viajes/${pkg.slug}`} className="btn-outline">
+                    Ver el paquete
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ----------------------------------- 4. POR QUÉ VIAJAR CON NOSOTROS */}
+      <section className="section bg-forest-900">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Por qué viajar con nosotros"
+            title="Un viaje organizado, acompañado y sin apuros."
+            description="No vendemos solamente un itinerario: acompañamos cada etapa, desde la primera consulta hasta el último traslado."
+            tone="light"
+          />
+
+          <div className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {WHY_US.map((w, i) => (
+              <Reveal key={w.title} delay={i * 60}>
+                <div className="border-t border-white/15 pt-6">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-display text-sm text-olive-400">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="font-display text-xl text-white">{w.title}</h3>
+                  </div>
+                  <p className="mt-3 pl-8 text-sm leading-relaxed text-sand-200/80">{w.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --------------------------------------- 5. FOTOGRAFÍAS DESTACADAS */}
+      <section className="section bg-cream">
+        <div className="container-page">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              eyebrow="Galería"
+              title="África, fotograma a fotograma"
+              description="Safaris, paisajes, costas, ciudades y experiencias recogidas en el camino."
+            />
+            <Reveal className="shrink-0">
+              <Link href="/galeria" className="btn-outline group">
+                Ver todas las fotografías
+                <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Reveal>
+          </div>
+
+          <PhotoMosaic images={featured} className="mt-12" />
+        </div>
+      </section>
+
+      {/* --------------------------------------- 6. EL GUÍA */}
+      {guide && (
+        <section className="section relative overflow-hidden bg-sand-100">
+          <div className="container-page grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-5">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-card">
+                <Image
+                  src={guide.photos[0]?.src || guide.heroImage}
+                  alt={guide.photos[0]?.alt || guide.heroAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            </Reveal>
+
+            <div className="lg:col-span-7">
+              <SectionHeading eyebrow="Sobre el guía" title="Tu guía para descubrir África" />
+
+              <Reveal delay={80}>
+                <p className="mt-6 text-base leading-relaxed text-ink-soft sm:text-lg">
+                  {guide.name} nació en Chile y emigró a Sudáfrica en 1981. Con más de 30 años de
+                  experiencia como guía, ha recorrido buena parte del continente africano y conoce
+                  personalmente las rutas, los paisajes y las personas que hacen de cada viaje algo
+                  distinto.
+                </p>
+              </Reveal>
+
+              <Reveal delay={140}>
+                <ul className="mt-7 flex flex-wrap gap-2.5">
+                  {guide.languages.map((l) => (
+                    <li
+                      key={l}
+                      className="rounded-full border border-forest-800/20 bg-white px-4 py-2 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-forest-800"
+                    >
+                      {l}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+
+              <Reveal delay={200}>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Link href="/sobre-el-guia" className="btn-primary group">
+                    Conoce al guía
+                    <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <a
+                    href={waLink(WA_MESSAGES.guide, settings.whatsappNumber)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline"
+                  >
+                    Escribirle por WhatsApp
+                  </a>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* --------------------------------------- 7. CTA FINAL */}
+      <WhatsAppCTA url={wa} />
+    </>
+  );
+}
+
+
+=== app\robots.ts ===
+import type { MetadataRoute } from "next";
+
+const SITE_URL = "https://viajandowild.cl";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/admin", "/api/"],
+      },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+  };
+}
+
+
+=== app\sitemap.ts ===
+import type { MetadataRoute } from "next";
+import { getContent, getPackages } from "@/lib/content";
+
+const SITE_URL = "https://viajandowild.cl";
+
+export const revalidate = 60;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [content, packages] = await Promise.all([getContent(), getPackages()]);
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: SITE_URL, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/viajes`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/itinerario`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/sobre-el-guia`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/galeria`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/contacto`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  ];
+
+  const packageRoutes: MetadataRoute.Sitemap = packages.flatMap((pkg) => [
+    {
+      url: `${SITE_URL}/viajes/${pkg.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/viajes/${pkg.slug}/itinerario`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
+    ...pkg.days.map((d) => ({
+      url: `${SITE_URL}/viajes/${pkg.slug}/itinerario/${d.id}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
+  ]);
+
+  // silenciar el uso de content si en el futuro se añaden más secciones
+  void content;
+
+  return [...staticRoutes, ...packageRoutes];
+}
+
+
+=== app\sobre-el-guia\page.tsx ===
+import Image from "next/image";
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import WhatsAppCTA from "@/components/WhatsAppCTA";
+import { IconArrowRight, IconCheck, IconGlobe, IconUsers } from "@/components/icons";
+import { getContent } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Sobre el guía",
+  description:
+    "Conoce a Marcos Solis-Peralta, guía turístico con más de 30 años de experiencia recorriendo Sudáfrica y el sur de África, en español.",
+  alternates: { canonical: "/sobre-el-guia" },
+  openGraph: {
+    title: "Sobre el guía | ViajandoWild",
+    description: "Más de 30 años acompañando viajeros por África, en español.",
+  },
+};
+
+export default async function SobreGuiaPage() {
+  const { settings, guide } = await getContent();
+  const wa = waLink(WA_MESSAGES.guide, settings.whatsappNumber);
+
+  const cv = guide.cvUrl;
+
+  return (
+    <>
+      <PageHero
+        image={guide.heroImage}
+        alt={guide.heroAlt}
+        eyebrow="Sobre el guía"
+        title={guide.name}
+        description={guide.role}
+        height="md"
+        priority
+      >
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-light">
+          Hablar con Marcos
+        </a>
+        <a href={cv} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
+          Ver CV (PDF)
+        </a>
+      </PageHero>
+
+      {/* Presentación */}
+      <section className="section bg-cream">
+        <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <SectionHeading eyebrow="Quién te acompaña" title={guide.lead} />
+
+            <div className="prose-balance mt-6 text-base leading-relaxed text-ink-soft sm:text-lg">
+              {guide.story.map((p, i) => (
+                <Reveal key={i} delay={i * 50}>
+                  <p>{p}</p>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={120}>
+              <div className="mt-9 rounded-2xl border border-forest-800/10 bg-sand-100 p-6">
+                <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-olive-600">
+                  Estilo de viaje
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-forest-900">{guide.style}</p>
+                <p className="mt-5 font-display text-xl italic text-forest-800">
+                  «{guide.motto}»
+                </p>
+              </div>
+            </Reveal>
+          </div>
+
+          <aside className="lg:col-span-5">
+            {/* Cifras */}
+            <Reveal>
+              <div className="grid grid-cols-2 gap-4">
+                {guide.experience.map((e) => (
+                  <div
+                    key={e.label}
+                    className="rounded-2xl border border-forest-800/10 bg-white p-5 text-center"
+                  >
+                    <p className="font-display text-3xl text-forest-900">{e.value}</p>
+                    <p className="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-olive-600">
+                      {e.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+
+            {/* Idiomas */}
+            <Reveal delay={70}>
+              <div className="mt-5 rounded-2xl border border-forest-800/10 bg-white p-6">
+                <p className="flex items-center gap-2 text-[0.66rem] font-bold uppercase tracking-[0.18em] text-olive-600">
+                  <IconGlobe className="h-4 w-4" />
+                  Idiomas
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {guide.languages.map((l) => (
+                    <li
+                      key={l}
+                      className="rounded-full bg-sand-200 px-4 py-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-forest-800"
+                    >
+                      {l}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
+            {/* Actividades */}
+            <Reveal delay={120}>
+              <div className="mt-5 rounded-2xl border border-forest-800/10 bg-white p-6">
+                <p className="flex items-center gap-2 text-[0.66rem] font-bold uppercase tracking-[0.18em] text-olive-600">
+                  <IconUsers className="h-4 w-4" />
+                  Qué puede organizar para ti
+                </p>
+                <ul className="mt-4 space-y-3">
+                  {guide.activities.map((a) => (
+                    <li key={a} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
+                      <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-olive-600" />
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </aside>
+        </div>
+      </section>
+
+      {/* Fotografías del guía */}
+      <section className="section bg-sand-100">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Imágenes"
+            title="Marcos en imágenes"
+            description="Fotografías de sus actividades al aire libre, sus salidas y su faceta como bailarín y corredor."
+          />
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            {guide.photos.map((p, i) => (
+              <Reveal key={p.src} delay={i * 70}>
+                <figure className="group overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_-48px_rgba(14,36,23,0.8)]">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-sand-300">
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  {p.caption && (
+                    <figcaption className="p-5 text-sm font-medium text-forest-900">
+                      {p.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section bg-cream">
+        <div className="container-page">
+          <Reveal className="flex flex-col items-start gap-6 rounded-3xl border border-forest-800/10 bg-white p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="display-title text-2xl text-forest-900 sm:text-3xl">
+                ¿Quieres viajar con Marcos?
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-ink-soft">
+                Cuéntanos qué tipo de experiencia buscas y os propondremos un itinerario a medida,
+                con calma y en español.
+              </p>
+              <a
+                href={cv}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest-800 underline-offset-4 hover:underline"
+              >
+                Descargar CV completo (PDF)
+                <IconArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary shrink-0"
+            >
+              Escribir por WhatsApp
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      <WhatsAppCTA
+        url={wa}
+        title="Hablemos de tu viaje"
+        text="Pregúntale directamente a Marcos todo lo que necesites saber antes de reservar."
+        label="Hablar con el guía"
+      />
+    </>
+  );
+}
+
+
+=== app\viajes\page.tsx ===
+import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import WhatsAppCTA from "@/components/WhatsAppCTA";
+import { IconArrowRight, IconCalendar, IconPin, IconUsers } from "@/components/icons";
+import { getContent, getPackages } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Viajes privados por África",
+  description:
+    "Paquetes de viaje privados y personalizados por África: safaris, naturaleza, cultura y ciudades del sur de África con guía en español.",
+  alternates: { canonical: "/viajes" },
+};
+
+export default async function ViajesPage() {
+  const [content, packages] = await Promise.all([getContent(), getPackages()]);
+  const { settings } = content;
+  const wa = waLink(WA_MESSAGES.general, settings.whatsappNumber);
+
+  return (
+    <>
+      <PageHero
+        image="/images/hero/viajes-hero.jpg"
+        alt="Paisaje del sur de África visto desde una ruta panorámica"
+        eyebrow="Nuestros viajes"
+        title="Viajes diseñados para vivir África sin apuro"
+        description="Itinerarios privados, grupos reducidos y acompañamiento en español, de principio a fin."
+        height="md"
+        priority
+      >
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-light">
+          Solicitar cotización personalizada
+        </a>
+      </PageHero>
+
+      <section className="section bg-cream">
+        <div className="container-page">
+          {packages.length === 0 ? (
+            <div className="rounded-3xl border border-dashed border-forest-800/20 bg-sand-100 p-14 text-center">
+              <p className="font-display text-2xl text-forest-900">
+                Estamos preparando nuevos viajes
+              </p>
+              <p className="mx-auto mt-3 max-w-md text-sm text-ink-soft">
+                Escríbenos por WhatsApp y te contamos las opciones disponibles para tus fechas.
+              </p>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary mt-7">
+                Consultar por WhatsApp
+              </a>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {packages.map((pkg, i) => (
+                <Reveal key={pkg.slug} delay={i * 70}>
+                  <article className="group grid overflow-hidden rounded-3xl border border-forest-800/10 bg-white shadow-[0_30px_70px_-55px_rgba(14,36,23,0.9)] transition-shadow duration-500 hover:shadow-soft lg:grid-cols-12">
+                    <div className="relative aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[24rem]">
+                      <Image
+                        src={pkg.heroImage}
+                        alt={pkg.heroAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-cream/95 px-4 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-forest-800">
+                        {pkg.eyebrow}
+                      </span>
+                    </div>
+
+                    <div className="p-7 sm:p-9 lg:col-span-7">
+                      <h2 className="display-title text-3xl text-forest-900">{pkg.name}</h2>
+                      <p className="mt-4 text-base leading-relaxed text-ink-soft">{pkg.subtitle}</p>
+
+                      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-forest-800">
+                        <li className="flex items-center gap-2">
+                          <IconCalendar className="h-4 w-4 text-olive-600" />
+                          {pkg.duration}
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <IconPin className="h-4 w-4 text-olive-600" />
+                          {pkg.startCity} → {pkg.endCity}
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <IconUsers className="h-4 w-4 text-olive-600" />
+                          {pkg.travelType}
+                        </li>
+                      </ul>
+
+                      <ol className="mt-6 flex flex-wrap gap-2">
+                        {pkg.destinations.map((d) => (
+                          <li
+                            key={d}
+                            className="rounded-full bg-sand-200 px-3.5 py-1.5 text-[0.75rem] font-medium text-earth-700"
+                          >
+                            {d}
+                          </li>
+                        ))}
+                      </ol>
+
+                      <div className="mt-8 flex flex-wrap gap-3">
+                        <Link href={`/viajes/${pkg.slug}`} className="btn-primary group">
+                          Ver el paquete
+                          <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                        <Link href={`/viajes/${pkg.slug}/itinerario`} className="btn-outline">
+                          Itinerario día por día
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <WhatsAppCTA url={wa} />
+    </>
+  );
+}
+
+
+=== app\viajes\[slug]\itinerario\page.tsx ===
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import WhatsAppCTA from "@/components/WhatsAppCTA";
+import RouteMap from "@/components/RouteMap";
+import ItineraryTimeline from "@/components/ItineraryTimeline";
+import { IconArrowRight, IconBed, IconCalendar, IconPin } from "@/components/icons";
+import { getContent, getPackage } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+
+export const revalidate = 60;
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const pkg = await getPackage(slug);
+  if (!pkg) return { title: "Itinerario no encontrado" };
+  return {
+    title: `Itinerario día por día · ${pkg.name}`,
+    description:
+      `Itinerario completo de ${pkg.duration} por Sudáfrica: ${pkg.destinations.join(", ")}. ` +
+      "Fechas, actividades, alojamientos y comidas de cada jornada.",
+    alternates: { canonical: `/viajes/${pkg.slug}/itinerario` },
+  };
+}
+
+export default async function ItinerarioPage({ params }: Props) {
+  const { slug } = await params;
+  const pkg = await getPackage(slug);
+  if (!pkg || pkg.status !== "published") notFound();
+
+  const { settings } = await getContent();
+  const wa = waLink(WA_MESSAGES.itinerary(pkg.name), settings.whatsappNumber);
+
+  const facts = [
+    { icon: <IconCalendar className="h-4 w-4" />, label: "Duración", value: pkg.duration },
+    { icon: <IconPin className="h-4 w-4" />, label: "Recorrido", value: `${pkg.startCity} → ${pkg.endCity}` },
+    { icon: <IconBed className="h-4 w-4" />, label: "Alojamientos", value: `${pkg.hotels.length} hoteles y lodges` },
+  ];
+
+  return (
+    <>
+      <PageHero
+        image={pkg.heroImage}
+        alt={pkg.heroAlt}
+        eyebrow="Itinerario detallado"
+        title={`${pkg.name}: ${pkg.duration} día a día`}
+        description="Fechas, destinos, actividades, alojamientos y comidas de cada jornada del recorrido."
+        height="md"
+        priority
+      >
+        <Link href={`/viajes/${pkg.slug}`} className="btn-light">
+          Ver el paquete
+        </Link>
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
+          Consultar por WhatsApp
+        </a>
+      </PageHero>
+
+      <section className="border-b border-forest-800/10 bg-cream">
+        <div className="container-page flex flex-wrap gap-x-10 gap-y-5 py-7">
+          {facts.map((f) => (
+            <p key={f.label} className="flex items-center gap-3 text-sm">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-sand-200 text-forest-700">
+                {f.icon}
+              </span>
+              <span>
+                <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-olive-600">
+                  {f.label}
+                </span>
+                <span className="font-medium text-forest-900">{f.value}</span>
+              </span>
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* Mapa del recorrido */}
+      <section className="section bg-sand-100">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Mapa del recorrido"
+            title="Las paradas del viaje"
+            description="Ubicaciones geográficas reales de cada destino del itinerario, en el orden en que se visitan."
+            align="center"
+          />
+          <Reveal className="mt-10">
+            <RouteMap stops={pkg.route} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Día por día */}
+      <section className="section bg-cream">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Jornada a jornada"
+            title="Los 12 días del viaje"
+            description="Selecciona un día para conocer la experiencia completa, su galería y la información de alojamiento y comidas."
+          />
+
+          <div className="mt-12">
+            <ItineraryTimeline days={pkg.days} packageSlug={pkg.slug} />
+          </div>
+
+          <Reveal className="mt-4 flex flex-wrap gap-3">
+            <Link href={`/viajes/${pkg.slug}`} className="btn-outline group">
+              Volver al paquete
+              <IconArrowRight className="h-4 w-4 -rotate-180 transition-transform group-hover:-translate-x-1" />
+            </Link>
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              Tengo preguntas sobre el itinerario
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Alojamientos del recorrido */}
+      <section className="section bg-sand-100">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Dónde se duerme"
+            title="Alojamientos indicados en el itinerario"
+          />
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {pkg.hotels.map((h, i) => (
+              <Reveal key={h.id} delay={i * 50}>
+                <div className="flex h-full items-start gap-4 rounded-2xl border border-forest-800/10 bg-white p-5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-forest-800 text-sand-100">
+                    <IconBed className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-olive-600">
+                      {h.city}
+                    </p>
+                    <p className="mt-1 font-display text-lg leading-snug text-forest-900">{h.name}</p>
+                    {h.pending && (
+                      <p className="mt-2 text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-earth-600">
+                        · por confirmar
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <WhatsAppCTA
+        url={wa}
+        title="¿Tienes dudas sobre algún día del viaje?"
+        text="Escríbenos y te contamos los detalles de cada jornada, con calma y en español."
+        label="Consultar por WhatsApp"
+      />
+    </>
+  );
+}
+
+
+=== app\viajes\[slug]\itinerario\[day]\page.tsx ===
+import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import WhatsAppCTA from "@/components/WhatsAppCTA";
+import PhotoMosaic from "@/components/PhotoMosaic";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconBed,
+  IconCalendar,
+  IconCheck,
+  IconMeal,
+  IconPin,
+  IconPrivate,
+} from "@/components/icons";
+import { getContent, getPackage, formatDateLong } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+import type { GalleryImage } from "@/types";
+
+export const revalidate = 60;
+
+interface Props {
+  params: Promise<{ slug: string; day: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug, day } = await params;
+  const pkg = await getPackage(slug);
+  const d = pkg?.days.find((x) => x.id === day);
+  if (!pkg || !d) return { title: "Día no encontrado" };
+
+  return {
+    title: `Día ${d.day} · ${d.destination} — ${pkg.name}`,
+    description: `${d.dateLabel}. ${d.summary}`,
+    alternates: { canonical: `/viajes/${pkg.slug}/itinerario/${d.id}` },
+    openGraph: {
+      title: `Día ${d.day}: ${d.title}`,
+      description: d.summary,
+      images: [{ url: d.heroImage, width: 1200, height: 630, alt: d.heroAlt }],
+    },
+  };
+}
+
+export async function generateStaticParams({ params }: { params: { slug: string } }) {
+  const { slug } = await params;
+  const pkg = await getPackage(slug);
+  if (!pkg) return [];
+  return pkg.days.map((d) => ({ slug, day: d.id }));
+}
+
+export default async function DiaPage({ params }: Props) {
+  const { slug, day } = await params;
+  const pkg = await getPackage(slug);
+  if (!pkg) notFound();
+  const d = pkg.days.find((x) => x.id === day);
+  if (!d) notFound();
+
+  const content = await getContent();
+  const { settings, gallery } = content;
+  const wa = waLink(WA_MESSAGES.day(d.day, d.destination), settings.whatsappNumber);
+
+  const prev = pkg.days.find((x) => x.day === d.day - 1);
+  const next = pkg.days.find((x) => x.day === d.day + 1);
+
+  const dayGallery: GalleryImage[] = (d.gallery || []).map((g, i) => ({
+    id: `${d.id}-${i}`,
+    src: g.src,
+    alt: g.alt,
+    title: g.caption || d.destination,
+    place: d.destination,
+    country: "Sudáfrica",
+    date: d.date,
+    category: "Experiencias del guía",
+    tags: [d.destination, pkg.name],
+    description: g.caption,
+  }));
+
+  return (
+    <>
+      <PageHero
+        image={d.heroImage}
+        alt={d.heroAlt}
+        eyebrow={`Día ${d.day} de ${pkg.days.length} · ${d.dateLabel}`}
+        title={d.title}
+        description={d.summary}
+        height="md"
+        priority
+      >
+        <Link href={`/viajes/${pkg.slug}/itinerario`} className="btn-light">
+          Ver itinerario completo
+        </Link>
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
+          Consultar este día
+        </a>
+      </PageHero>
+
+      {/* Miga de pan + destino */}
+      <section className="border-b border-forest-800/10 bg-cream">
+        <div className="container-page flex flex-wrap items-center justify-between gap-4 py-5 text-sm">
+          <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-2 text-ink-soft">
+            <Link href="/" className="hover:text-forest-800">
+              Inicio
+            </Link>
+            <span aria-hidden>/</span>
+            <Link href={`/viajes/${pkg.slug}`} className="hover:text-forest-800">
+              {pkg.name}
+            </Link>
+            <span aria-hidden>/</span>
+            <Link href={`/viajes/${pkg.slug}/itinerario`} className="hover:text-forest-800">
+              Itinerario
+            </Link>
+            <span aria-hidden>/</span>
+            <span className="font-semibold text-forest-800">Día {d.day}</span>
+          </nav>
+          <p className="flex items-center gap-2 font-medium text-forest-900">
+            <IconPin className="h-4 w-4 text-olive-600" />
+            {d.destination}
+          </p>
+        </div>
+      </section>
+
+      {/* Descripción + datos */}
+      <section className="section bg-cream">
+        <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <p className="eyebrow text-olive-600">
+                <span className="h-px w-8 bg-olive-600/60" />
+                La experiencia
+              </p>
+              <h2 className="display-title mt-4 text-3xl text-forest-900 sm:text-4xl">
+                {d.destination}
+              </h2>
+            </Reveal>
+
+            <div className="prose-balance mt-6 text-base leading-relaxed text-ink-soft sm:text-lg">
+              {d.description.map((p, i) => (
+                <Reveal key={i} delay={i * 60}>
+                  <p>{p}</p>
+                </Reveal>
+              ))}
+            </div>
+
+            {d.activities.length > 0 && (
+              <Reveal delay={120}>
+                <div className="mt-9">
+                  <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-olive-600">
+                    Actividades del día
+                  </h3>
+                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {d.activities.map((a) => (
+                      <li
+                        key={a}
+                        className="flex items-start gap-3 rounded-xl border border-forest-800/10 bg-white p-4 text-sm text-forest-900"
+                      >
+                        <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-olive-600" />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            )}
+
+            {d.notes && d.notes.length > 0 && (
+              <Reveal delay={160}>
+                <div className="mt-8 rounded-2xl border border-earth-500/30 bg-sand-100 p-5">
+                  <p className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-earth-600">
+                    Información adicional
+                  </p>
+                  <ul className="mt-3 space-y-2 text-sm leading-relaxed text-earth-700">
+                    {d.notes.map((n) => (
+                      <li key={n}>• {n}</li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            )}
+          </div>
+
+          {/* Ficha del día */}
+          <aside className="lg:col-span-5">
+            <Reveal>
+              <div className="rounded-3xl border border-forest-800/10 bg-white p-7 shadow-[0_30px_70px_-60px_rgba(14,36,23,0.9)]">
+                <div className="flex items-center justify-between border-b border-forest-800/10 pb-5">
+                  <div>
+                    <p className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-olive-600">
+                      Día {d.day}
+                    </p>
+                    <p className="mt-1 font-display text-xl text-forest-900">{d.dateLabel}</p>
+                  </div>
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-forest-800 font-display text-lg text-sand-100">
+                    {d.day}
+                  </span>
+                </div>
+
+                <dl className="mt-6 space-y-5 text-sm">
+                  <div className="flex gap-3">
+                    <IconPin className="mt-0.5 h-4 w-4 shrink-0 text-olive-600" />
+                    <div>
+                      <dt className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-olive-600">
+                        Destino
+                      </dt>
+                      <dd className="mt-1 font-medium text-forest-900">{d.destination}</dd>
+                    </div>
+                  </div>
+
+                  {d.lodging && (
+                    <div className="flex gap-3">
+                      <IconBed className="mt-0.5 h-4 w-4 shrink-0 text-olive-600" />
+                      <div>
+                        <dt className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-olive-600">
+                          Alojamiento
+                        </dt>
+                        <dd className="mt-1 font-medium text-forest-900">
+                          {d.lodging}
+                          {d.lodgingPending && (
+                            <span className="ml-2 rounded-full bg-sand-200 px-2.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-earth-600">
+                              por confirmar
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    </div>
+                  )}
+
+                  {d.meals.length > 0 && (
+                    <div className="flex gap-3">
+                      <IconMeal className="mt-0.5 h-4 w-4 shrink-0 text-olive-600" />
+                      <div>
+                        <dt className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-olive-600">
+                          Comidas
+                        </dt>
+                        <dd className="mt-1 space-y-1 text-forest-900">
+                          {d.meals.map((m) => (
+                            <span key={m} className="block font-medium">
+                              {m}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex gap-3">
+                    <IconPrivate className="mt-0.5 h-4 w-4 shrink-0 text-olive-600" />
+                    <div>
+                      <dt className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-olive-600">
+                        Transporte
+                      </dt>
+                      <dd className="mt-1 font-medium text-forest-900">{d.transport}</dd>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <IconCalendar className="mt-0.5 h-4 w-4 shrink-0 text-olive-600" />
+                    <div>
+                      <dt className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-olive-600">
+                        Fecha
+                      </dt>
+                      <dd className="mt-1 font-medium text-forest-900">{formatDateLong(d.date)}</dd>
+                    </div>
+                  </div>
+                </dl>
+
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary mt-7 w-full"
+                >
+                  Consultar el día {d.day} por WhatsApp
+                </a>
+              </div>
+            </Reveal>
+          </aside>
+        </div>
+      </section>
+
+      {/* Galería del día */}
+      {dayGallery.length > 0 && (
+        <section className="section bg-sand-100">
+          <div className="container-page">
+            <SectionHeading
+              eyebrow="Galería del día"
+              title={`Fotografías de ${d.destination}`}
+              description="Imágenes representativas de la jornada. Haz clic para ampliar."
+            />
+            <div className="mt-10">
+              <PhotoMosaic images={dayGallery} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Navegación entre días */}
+      <section className="border-t border-forest-800/10 bg-cream">
+        <div className="container-page flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+          {prev ? (
+            <Link
+              href={`/viajes/${pkg.slug}/itinerario/${prev.id}`}
+              className="group flex items-center gap-3 text-sm font-semibold text-forest-800"
+            >
+              <span className="grid h-11 w-11 place-items-center rounded-full border border-forest-800/20 transition group-hover:bg-forest-800 group-hover:text-sand-100">
+                <IconArrowLeft className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-[0.6rem] uppercase tracking-[0.18em] text-olive-600">
+                  Día anterior
+                </span>
+                Día {prev.day} · {prev.destination}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+
+          {next ? (
+            <Link
+              href={`/viajes/${pkg.slug}/itinerario/${next.id}`}
+              className="group flex items-center gap-3 text-right text-sm font-semibold text-forest-800"
+            >
+              <span>
+                <span className="block text-[0.6rem] uppercase tracking-[0.18em] text-olive-600">
+                  Siguiente día
+                </span>
+                Día {next.day} · {next.destination}
+              </span>
+              <span className="grid h-11 w-11 place-items-center rounded-full border border-forest-800/20 transition group-hover:bg-forest-800 group-hover:text-sand-100">
+                <IconArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          ) : (
+            <Link
+              href={`/viajes/${pkg.slug}`}
+              className="group flex items-center gap-3 text-sm font-semibold text-forest-800"
+            >
+              <span>
+                <span className="block text-[0.6rem] uppercase tracking-[0.18em] text-olive-600">
+                  Fin del itinerario
+                </span>
+                Volver al paquete
+              </span>
+              <span className="grid h-11 w-11 place-items-center rounded-full border border-forest-800/20 transition group-hover:bg-forest-800 group-hover:text-sand-100">
+                <IconArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          )}
+        </div>
+      </section>
+
+      <WhatsAppCTA
+        url={wa}
+        title={`¿Quieres saber más del día ${d.day}?`}
+        text="Escríbenos por WhatsApp y te contamos los detalles de esta jornada, sin compromiso."
+        label="Hablar por WhatsApp"
+      />
+    </>
+  );
+}
+
+
+=== app\viajes\[slug]\page.tsx ===
+import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import WhatsAppCTA from "@/components/WhatsAppCTA";
+import RouteMap from "@/components/RouteMap";
+import ItineraryTimeline from "@/components/ItineraryTimeline";
+import {
+  IconArrowRight,
+  IconBed,
+  IconCheck,
+  IconClose,
+  IconCompass,
+  IconCulture,
+  IconMountain,
+  IconPlane,
+  IconPrivate,
+  IconSafari,
+} from "@/components/icons";
+import { getContent, getPackage, formatDateLong } from "@/lib/content";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+
+export const revalidate = 60;
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const pkg = await getPackage(slug);
+  if (!pkg) return { title: "Viaje no encontrado" };
+
+  return {
+    title: `${pkg.name} · ${pkg.duration} por Sudáfrica`,
+    description: `${pkg.subtitle} Recorrido privado de ${pkg.duration} entre ${pkg.startCity} y ${pkg.endCity}, con guía en español.`,
+    alternates: { canonical: `/viajes/${pkg.slug}` },
+    openGraph: {
+      title: `${pkg.name} | ViajandoWild`,
+      description: pkg.subtitle,
+      images: [{ url: pkg.heroImage, width: 1200, height: 630, alt: pkg.heroAlt }],
+    },
+  };
+}
+
+function HighlightIcon({ name }: { name: string }) {
+  const cls = "h-6 w-6";
+  switch (name) {
+    case "safari":
+      return <IconSafari className={cls} />;
+    case "nature":
+      return <IconMountain className={cls} />;
+    case "culture":
+      return <IconCulture className={cls} />;
+    case "private":
+      return <IconPrivate className={cls} />;
+    case "plane":
+      return <IconPlane className={cls} />;
+    default:
+      return <IconCompass className={cls} />;
+  }
+}
+
+export default async function PaquetePage({ params }: Props) {
+  const { slug } = await params;
+  const pkg = await getPackage(slug);
+  if (!pkg || pkg.status !== "published") notFound();
+
+  const content = await getContent();
+  const { settings, gallery } = content;
+  const wa = waLink(WA_MESSAGES.package(pkg.name, pkg.duration), settings.whatsappNumber);
+  const waItinerary = waLink(WA_MESSAGES.itinerary(pkg.name), settings.whatsappNumber);
+
+  const pkgGallery = pkg.gallery
+    .map((id) => gallery.find((g) => g.id === id))
+    .filter((g): g is NonNullable<typeof g> => Boolean(g))
+    .slice(0, 6);
+
+  const indicators = [
+    { label: "Duración", value: pkg.duration },
+    { label: "Tipo de viaje", value: "Privado" },
+    { label: "Guía", value: "En español" },
+    { label: "Transporte", value: "Aéreo y terrestre" },
+    { label: "Inicio", value: pkg.startCity },
+    { label: "Final", value: pkg.endCity },
+  ];
+
+  return (
+    <>
+      <PageHero
+        image={pkg.heroImage}
+        alt={pkg.heroAlt}
+        eyebrow={pkg.eyebrow}
+        title={pkg.name}
+        description={pkg.subtitle}
+        priority
+      >
+        <Link href={`/viajes/${pkg.slug}/itinerario`} className="btn-light group">
+          Ver itinerario día por día
+          <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
+          Consultar por WhatsApp
+        </a>
+      </PageHero>
+
+      {/* Indicadores */}
+      <section className="border-b border-forest-800/10 bg-cream">
+        <div className="container-page grid grid-cols-2 gap-x-6 gap-y-7 py-9 sm:grid-cols-3 lg:grid-cols-6">
+          {indicators.map((it, i) => (
+            <Reveal key={it.label} delay={i * 50}>
+              <div>
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-olive-600">
+                  {it.label}
+                </p>
+                <p className="mt-1.5 font-display text-lg text-forest-900">{it.value}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Introducción */}
+      <section className="section bg-cream">
+        <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <SectionHeading eyebrow="El viaje" title="Un recorrido por lo más destacado de Sudáfrica" />
+            <div className="prose-balance mt-6 text-base leading-relaxed text-ink-soft sm:text-lg">
+              {pkg.intro.map((p, i) => (
+                <Reveal key={i} delay={i * 70}>
+                  <p>{p}</p>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={140}>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {pkg.highlights.map((h) => (
+                  <div
+                    key={h.title}
+                    className="rounded-2xl border border-forest-800/10 bg-white p-5 transition hover:border-forest-700/30 hover:shadow-soft"
+                  >
+                    <span className="grid h-11 w-11 place-items-center rounded-full bg-sand-200 text-forest-700">
+                      <HighlightIcon name={h.icon} />
+                    </span>
+                    <h3 className="mt-4 font-display text-lg text-forest-900">{h.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{h.text}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+
+          <aside className="lg:col-span-5">
+            <Reveal>
+              <div className="rounded-3xl border border-forest-800/10 bg-sand-100 p-7">
+                <p className="eyebrow text-olive-600">
+                  <span className="h-px w-8 bg-olive-600/60" />
+                  Fechas del recorrido
+                </p>
+                <p className="mt-4 font-display text-2xl text-forest-900">
+                  {formatDateLong(pkg.startDate)}
+                </p>
+                <p className="my-2 text-sm text-ink-soft">al</p>
+                <p className="font-display text-2xl text-forest-900">{formatDateLong(pkg.endDate)}</p>
+
+                <dl className="mt-7 space-y-4 border-t border-forest-800/10 pt-6 text-sm">
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-ink-soft">Precio</dt>
+                    <dd className="text-right font-semibold text-forest-900">
+                      {settings.priceStatus === "published"
+                        ? "Consultar"
+                        : "Solicitar cotización personalizada"}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-ink-soft">Disponibilidad</dt>
+                    <dd className="text-right font-semibold text-forest-900">Bajo consulta</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-ink-soft">Idioma del guía</dt>
+                    <dd className="text-right font-semibold text-forest-900">{pkg.guideLanguage}</dd>
+                  </div>
+                </dl>
+
+                <p className="mt-5 text-xs leading-relaxed text-ink-soft">{settings.priceNote}</p>
+
+                <div className="mt-6 flex flex-col gap-3">
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary w-full">
+                    Solicitar cotización personalizada
+                  </a>
+                  <Link href={`/viajes/${pkg.slug}/itinerario`} className="btn-outline w-full">
+                    Explorar itinerario
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+          </aside>
+        </div>
+      </section>
+
+      {/* Resumen del recorrido + mapa */}
+      <section className="section bg-sand-100">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Resumen del recorrido"
+            title="De Ciudad del Cabo a Johannesburgo"
+            description="Seis paradas principales conectadas por tierra y por aire, siguiendo el orden del itinerario."
+            align="center"
+          />
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <Reveal className="lg:col-span-7">
+              <RouteMap stops={pkg.route} />
+            </Reveal>
+
+            <Reveal delay={90} className="lg:col-span-5">
+              <ol className="space-y-4">
+                {pkg.route.map((stop, i) => (
+                  <li
+                    key={stop.name}
+                    className="group rounded-2xl border border-forest-800/10 bg-white p-5 transition hover:border-forest-700/30 hover:shadow-soft"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest-800 font-display text-sm text-sand-100">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <p className="font-display text-lg text-forest-900">{stop.name}</p>
+                        {stop.description && (
+                          <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                            {stop.description}
+                          </p>
+                        )}
+                        <p className="mt-1.5 text-[0.68rem] uppercase tracking-[0.14em] text-olive-600">
+                          {stop.lat.toFixed(3)}, {stop.lng.toFixed(3)}
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-5 text-xs leading-relaxed text-ink-soft">
+                El mapa es ilustrativo: muestra la posición geográfica real de cada parada, sin
+                representar distancias, tiempos ni tramos exactos de la ruta.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Itinerario completo */}
+      <section className="section bg-cream">
+        <div className="container-page">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              eyebrow="Itinerario completo"
+              title={`${pkg.days.length} días, jornada a jornada`}
+              description="Cada día incluye fecha, destino, actividades, alojamiento y las comidas indicadas en el itinerario."
+            />
+            <Reveal className="flex shrink-0 flex-wrap gap-3">
+              <Link href={`/viajes/${pkg.slug}/itinerario`} className="btn-outline group">
+                Ver itinerario detallado
+                <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a
+                href={waItinerary}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                Consultar el itinerario
+              </a>
+            </Reveal>
+          </div>
+
+          <div className="mt-12">
+            <ItineraryTimeline days={pkg.days} packageSlug={pkg.slug} />
+          </div>
+        </div>
+      </section>
+
+      {/* Alojamientos */}
+      <section className="section bg-sand-100">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Alojamientos"
+            title="Hoteles y lodges del recorrido"
+            description="Nombres indicados en el documento del viaje. Los alojamientos marcados como «por confirmar» pueden variar según disponibilidad."
+          />
+
+          <div className="mt-11 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {pkg.hotels.map((h, i) => (
+              <Reveal key={h.id} delay={i * 60}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_-48px_rgba(14,36,23,0.8)] transition hover:-translate-y-1 hover:shadow-soft">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-sand-300">
+                    <Image
+                      src={h.image}
+                      alt={h.imageAlt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    {h.pending && (
+                      <span className="absolute right-3 top-3 rounded-full bg-earth-500/95 px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-white">
+                        Por confirmar
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-olive-600">
+                      {h.city}
+                    </p>
+                    <h3 className="mt-2 font-display text-xl text-forest-900">{h.name}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{h.description}</p>
+
+                    {h.services.length > 0 && (
+                      <ul className="mt-4 flex flex-wrap gap-2 border-t border-forest-800/10 pt-4">
+                        {h.services.map((s) => (
+                          <li
+                            key={s}
+                            className="flex items-center gap-1.5 rounded-full bg-sand-200 px-3 py-1.5 text-[0.7rem] font-medium text-earth-700"
+                          >
+                            <IconBed className="h-3.5 w-3.5" />
+                            {s}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {h.pendingNote && (
+                      <p className="mt-4 rounded-xl bg-sand-100 p-3 text-[0.72rem] leading-relaxed text-earth-600">
+                        {h.pendingNote}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Incluye / No incluye */}
+      <section className="section bg-cream">
+        <div className="container-page grid gap-6 lg:grid-cols-2 lg:gap-8">
+          <Reveal>
+            <div className="h-full rounded-3xl border border-forest-800/10 bg-white p-7 sm:p-9">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-forest-800 text-sand-100">
+                <IconCheck className="h-6 w-6" />
+              </span>
+              <h2 className="display-title mt-5 text-2xl text-forest-900 sm:text-3xl">
+                El viaje incluye
+              </h2>
+              <ul className="mt-6 space-y-3.5">
+                {pkg.includes.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
+                    <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-olive-600" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <div className="h-full rounded-3xl border border-earth-500/25 bg-sand-100 p-7 sm:p-9">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-earth-500 text-white">
+                <IconClose className="h-6 w-6" />
+              </span>
+              <h2 className="display-title mt-5 text-2xl text-forest-900 sm:text-3xl">
+                No está incluido
+              </h2>
+              <ul className="mt-6 space-y-3.5">
+                {pkg.excludes.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
+                    <IconClose className="mt-0.5 h-4 w-4 shrink-0 text-earth-500" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-7 rounded-xl bg-white p-4 text-xs leading-relaxed text-ink-soft">
+                Información del paquete descrita en el documento del viaje, sujeta a confirmación
+                antes de publicar condiciones comerciales.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Fotografías del viaje */}
+      {pkgGallery.length > 0 && (
+        <section className="section bg-sand-100">
+          <div className="container-page">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <SectionHeading eyebrow="Fotografías" title="Así se ve este recorrido" />
+              <Reveal className="shrink-0">
+                <Link href="/galeria" className="btn-outline group">
+                  Ver todas las fotografías
+                  <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Reveal>
+            </div>
+            <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
+              {pkgGallery.map((img, i) => (
+                <Reveal key={img.id} delay={i * 50}>
+                  <Link
+                    href="/galeria"
+                    className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-sand-300"
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(max-width: 640px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950/85 to-transparent p-4 text-sm font-semibold text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                      {img.title}
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <WhatsAppCTA
+        url={wa}
+        title="¿Te gustaría vivir este recorrido?"
+        text="Cuéntanos tus fechas y cuántos viajan, y preparamos una cotización personalizada del viaje."
+        label="Hablar por WhatsApp"
+      />
+    </>
+  );
+}
+
+
+=== components\Footer.tsx ===
+import Link from "next/link";
+import type { SiteSettings } from "@/types";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+
+const NAV = [
+  { href: "/", label: "Inicio" },
+  { href: "/viajes", label: "Viajes" },
+  { href: "/itinerario", label: "Itinerario" },
+  { href: "/sobre-el-guia", label: "Sobre el guía" },
+  { href: "/galeria", label: "Galería" },
+  { href: "/contacto", label: "Contacto" },
+];
+
+export default function Footer({ settings }: { settings: SiteSettings }) {
+  const wa = waLink(WA_MESSAGES.general, settings.whatsappNumber);
+
+  return (
+    <footer className="bg-forest-950 text-sand-200">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-12 md:py-20">
+        <div className="md:col-span-5">
+          <p className="font-display text-2xl font-semibold text-white">{settings.brandName}</p>
+          <p className="mt-2 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-olive-400">
+            {settings.brandShort} · sin apuro
+          </p>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-sand-300/80">
+            Viajes privados y personalizados por África, acompañados por un guía con experiencia y
+            atención en español.
+          </p>
+          {settings.socials.length > 0 && (
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {settings.socials.map((s) => (
+                <li key={s.name}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-sand-200 transition hover:border-white/40 hover:text-white"
+                  >
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <nav className="md:col-span-3" aria-label="Pie de página">
+          <p className="eyebrow text-olive-400">Navegación</p>
+          <ul className="mt-5 space-y-3 text-sm">
+            {NAV.map((n) => (
+              <li key={n.href}>
+                <Link
+                  href={n.href}
+                  className="text-sand-300/85 transition-colors hover:text-white"
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="md:col-span-4">
+          <p className="eyebrow text-olive-400">Contacto</p>
+          <ul className="mt-5 space-y-4 text-sm">
+            <li>
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white transition-colors hover:text-olive-400"
+              >
+                WhatsApp {settings.whatsappDisplay}
+              </a>
+              <span className="block text-xs text-sand-300/60">Consultas y cotizaciones</span>
+            </li>
+            <li>
+              <a
+                href={`mailto:${settings.email}`}
+                className="text-sand-300/85 transition-colors hover:text-white"
+              >
+                {settings.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={settings.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sand-300/85 transition-colors hover:text-white"
+              >
+                {settings.website.replace("https://", "")}
+              </a>
+            </li>
+          </ul>
+
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-forest-950 transition hover:brightness-95"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Hablar por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col gap-2 py-6 text-xs text-sand-300/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>{settings.copyright}</p>
+          <p>
+            Guía turístico en español · Sudáfrica y el sur de África ·{" "}
+            <Link href="/contacto" className="underline-offset-2 hover:text-white hover:underline">
+              Contacto
+            </Link>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+      <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35Z" />
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.21-8.24 8.21Z" />
+    </svg>
+  );
+}
+
+
+=== components\GalleryExplorer.tsx ===
+"use client";
+
+import Image from "next/image";
+import { useMemo, useState } from "react";
+import Lightbox from "./Lightbox";
+import { IconSearch, IconClose } from "./icons";
+import type { GalleryImage } from "@/types";
+
+interface Props {
+  images: GalleryImage[];
+  categories: string[];
+}
+
+const PAGE_SIZE = 12;
+
+function normalize(s: string): string {
+  return (s || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+export default function GalleryExplorer({ images, categories }: Props) {
+  const [query, setQuery] = useState("");
+  const [activeCategories, setActiveCategories] = useState<string[]>([]);
+  const [place, setPlace] = useState("");
+  const [tag, setTag] = useState("");
+  const [visible, setVisible] = useState(PAGE_SIZE);
+  const [lightbox, setLightbox] = useState<number | null>(null);
+
+  const places = useMemo(
+    () => Array.from(new Set(images.map((i) => i.place).filter(Boolean))).sort(),
+    [images],
+  );
+  const tags = useMemo(
+    () => Array.from(new Set(images.flatMap((i) => i.tags || []))).sort(),
+    [images],
+  );
+
+  const filtered = useMemo(() => {
+    const q = normalize(query.trim());
+    return images.filter((img) => {
+      if (activeCategories.length && !activeCategories.includes(img.category)) return false;
+      if (place && img.place !== place) return false;
+      if (tag && !(img.tags || []).includes(tag)) return false;
+      if (!q) return true;
+      const haystack = normalize(
+        [img.title, img.place, img.country, img.date, img.category, (img.tags || []).join(" "), img.description || ""].join(" "),
+      );
+      return haystack.includes(q);
+    });
+  }, [images, query, activeCategories, place, tag]);
+
+  const hasFilters = Boolean(query || activeCategories.length || place || tag);
+  const shown = filtered.slice(0, visible);
+
+  const toggleCategory = (c: string) => {
+    setActiveCategories((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]));
+    setVisible(PAGE_SIZE);
+  };
+
+  const clearAll = () => {
+    setQuery("");
+    setActiveCategories([]);
+    setPlace("");
+    setTag("");
+    setVisible(PAGE_SIZE);
+  };
+
+  return (
+    <div>
+      {/* Buscador y filtros */}
+      <div className="rounded-3xl border border-forest-800/10 bg-white p-5 shadow-[0_24px_60px_-48px_rgba(14,36,23,0.7)] sm:p-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+          <label className="relative flex-1">
+            <span className="sr-only">Buscar fotografías</span>
+            <IconSearch className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-olive-600" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setVisible(PAGE_SIZE);
+              }}
+              placeholder="Buscar por lugar, destino, fecha, nombre o categoría…"
+              className="w-full rounded-full border border-forest-800/15 bg-cream py-3.5 pl-12 pr-4 text-sm text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-forest-700"
+            />
+          </label>
+
+          <div className="flex flex-wrap gap-3">
+            <label className="relative">
+              <span className="sr-only">Filtrar por lugar</span>
+              <select
+                value={place}
+                onChange={(e) => {
+                  setPlace(e.target.value);
+                  setVisible(PAGE_SIZE);
+                }}
+                className="appearance-none rounded-full border border-forest-800/15 bg-cream px-5 py-3.5 pr-9 text-sm text-ink outline-none focus:border-forest-700"
+              >
+                <option value="">Todos los lugares</option>
+                {places.map((p) => (
+                  <option key={p} value={p}>
+                    {p}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-olive-600">
+                ▾
+              </span>
+            </label>
+
+            <label className="relative">
+              <span className="sr-only">Filtrar por etiqueta</span>
+              <select
+                value={tag}
+                onChange={(e) => {
+                  setTag(e.target.value);
+                  setVisible(PAGE_SIZE);
+                }}
+                className="appearance-none rounded-full border border-forest-800/15 bg-cream px-5 py-3.5 pr-9 text-sm text-ink outline-none focus:border-forest-700"
+              >
+                <option value="">Todas las etiquetas</option>
+                {tags.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-olive-600">
+                ▾
+              </span>
+            </label>
+
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={clearAll}
+                className="inline-flex items-center gap-2 rounded-full border border-forest-800/20 px-5 py-3.5 text-sm font-semibold text-forest-800 transition hover:bg-forest-800 hover:text-sand-100"
+              >
+                <IconClose className="h-4 w-4" />
+                Limpiar filtros
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {categories.map((c) => {
+            const active = activeCategories.includes(c);
+            return (
+              <button
+                key={c}
+                type="button"
+                onClick={() => toggleCategory(c)}
+                aria-pressed={active}
+                className={`rounded-full px-4 py-2 text-[0.78rem] font-semibold tracking-wide transition ${
+                  active
+                    ? "bg-forest-800 text-sand-100"
+                    : "bg-sand-200 text-earth-700 hover:bg-sand-300"
+                }`}
+              >
+                {c}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <p className="mt-6 text-sm text-ink-soft" aria-live="polite">
+        {filtered.length} fotografía{filtered.length === 1 ? "" : "s"}
+        {hasFilters ? " con los filtros aplicados" : " en la galería"}
+      </p>
+
+      {/* Mosaico editorial */}
+      {shown.length === 0 ? (
+        <div className="mt-10 rounded-3xl border border-dashed border-forest-800/20 bg-sand-100 p-12 text-center">
+          <p className="font-display text-xl text-forest-900">No encontramos fotografías</p>
+          <p className="mt-2 text-sm text-ink-soft">Prueba con otros términos o limpia los filtros.</p>
+          <button type="button" onClick={clearAll} className="btn-outline mt-6">
+            Limpiar filtros
+          </button>
+        </div>
+      ) : (
+        <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
+          {shown.map((img, i) => (
+            <button
+              key={img.id}
+              type="button"
+              onClick={() => setLightbox(i)}
+              className="group relative block w-full overflow-hidden rounded-2xl bg-sand-200 text-left break-inside-avoid shadow-[0_20px_50px_-40px_rgba(14,36,23,0.8)]"
+              aria-label={`Ampliar ${img.title}`}
+            >
+              <div
+                className={`relative w-full ${i % 5 === 0 ? "aspect-[4/5]" : i % 3 === 0 ? "aspect-[3/4]" : "aspect-[4/3]"}`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                  loading={i < 3 ? "eager" : "lazy"}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 translate-y-3 p-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <p className="font-display text-lg leading-tight text-white">{img.title}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-sand-300/85">
+                  {[img.place, img.date].filter(Boolean).join(" · ")}
+                </p>
+              </div>
+              <span className="absolute left-3 top-3 rounded-full bg-cream/90 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-forest-800">
+                {img.category}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {filtered.length > visible && (
+        <div className="mt-10 flex justify-center">
+          <button type="button" className="btn-outline" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
+            Cargar más fotografías
+          </button>
+        </div>
+      )}
+
+      {lightbox !== null && (
+        <Lightbox
+          items={filtered}
+          index={lightbox}
+          onClose={() => setLightbox(null)}
+          onNavigate={(i) => setLightbox(i)}
+        />
+      )}
+    </div>
+  );
+}
+
+
+=== components\Header.tsx ===
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+const NAV = [
+  { href: "/", label: "Inicio" },
+  { href: "/viajes", label: "Viajes" },
+  { href: "/itinerario", label: "Itinerario" },
+  { href: "/sobre-el-guia", label: "Sobre el guía" },
+  { href: "/galeria", label: "Galería" },
+  { href: "/contacto", label: "Contacto" },
+];
+
+interface Props {
+  lang: "es" | "en";
+}
+
+export default function Header({ lang }: Props) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Textos según idioma
+  const navLabels = lang === "en" ? [
+    { href: "/", label: "Home" },
+    { href: "/viajes", label: "Trips" },
+    { href: "/itinerario", label: "Itinerary" },
+    { href: "/sobre-el-guia", label: "About the guide" },
+    { href: "/galeria", label: "Gallery" },
+    { href: "/contacto", label: "Contact" },
+  ] : NAV;
+
+  // Las páginas con portada oscura inician con el header transparente
+  const overlayPaths = ["/", "/viajes", "/sobre-el-guia"];
+  const isOverlay =
+    overlayPaths.includes(pathname) ||
+    (pathname.startsWith("/itinerario/dia-") ?? false) ||
+    pathname === "/galeria";
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const solid = scrolled || open || !isOverlay;
+
+  const handleLangChange = (newLang: "es" | "en") => {
+    try {
+      localStorage.setItem("viajandowild-lang", newLang);
+      // Forzar actualización del atributo lang
+      const html = document.documentElement;
+      html.lang = newLang;
+      // Recargar la página para aplicar todos los cambios
+      window.location.reload();
+    } catch (e) {
+      console.error("Error changing language:", e);
+    }
+  };
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        solid
+          ? "bg-cream/95 backdrop-blur-md shadow-[0_1px_0_rgba(20,48,31,0.10)]"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="container-page flex h-18 items-center justify-between gap-6 py-3 sm:h-20">
+        <Link
+          href="/"
+          className="group flex items-center gap-3"
+          aria-label="ViajandoWild - Inicio"
+        >
+          <span
+            className={`grid h-10 w-10 place-items-center rounded-full border text-[0.7rem] font-bold tracking-widest transition-colors ${
+              solid
+                ? "border-forest-800/25 bg-forest-800 text-sand-100"
+                : "border-white/50 bg-white/10 text-white backdrop-blur-sm"
+            }`}
+            aria-hidden
+          >
+            PP
+          </span>
+          <span className="leading-tight">
+            <span
+              className={`block font-display text-lg font-semibold tracking-tight sm:text-xl ${
+                solid ? "text-forest-900" : "text-white"
+              }`}
+            >
+              ViajandoWild
+            </span>
+            <span
+              className={`block text-[0.62rem] font-medium uppercase tracking-[0.3em] ${
+                solid ? "text-olive-600" : "text-white/75"
+              }`}
+            >
+              sin apuro · África
+            </span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
+          {navLabels.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(item.href + "/");
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`relative text-[0.83rem] font-medium tracking-wide transition-colors ${
+                  solid
+                    ? active
+                      ? "text-forest-800"
+                      : "text-ink-soft hover:text-forest-800"
+                    : active
+                      ? "text-white"
+                      : "text-white/80 hover:text-white"
+                }`}
+              >
+                {item.label}
+                <span
+                  className={`absolute -bottom-1.5 left-0 h-px bg-current transition-all duration-300 ${
+                    active ? "w-full" : "w-0"
+                  }`}
+                />
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <a
+            href="https://wa.me/27828287674"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`hidden rounded-full px-5 py-2.5 text-[0.8rem] font-semibold transition-all duration-300 sm:inline-flex ${
+              solid
+                ? "bg-forest-800 text-sand-100 hover:bg-forest-700"
+                : "bg-white/95 text-forest-900 hover:bg-white"
+            }`}
+          >
+            Consultar por WhatsApp
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            className={`grid h-11 w-11 place-items-center rounded-full border transition-colors lg:hidden ${
+              solid
+                ? "border-forest-800/20 text-forest-900"
+                : "border-white/40 text-white"
+            }`}
+          >
+            <span className="relative block h-3.5 w-5">
+              <span
+                className={`absolute left-0 top-0 h-0.5 w-full bg-current transition-all duration-300 ${
+                  open ? "translate-y-[6px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-[6px] h-0.5 w-full bg-current transition-all duration-300 ${
+                  open ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-[12px] h-0.5 w-full bg-current transition-all duration-300 ${
+                  open ? "-translate-y-[6px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+
+          {/* Botón de cambio de idioma - solo en mobile y desktop */}
+          <button
+            type="button"
+            onClick={() => handleLangChange(lang === "es" ? "en" : "es")}
+            aria-label={lang === "es" ? "Cambiar a inglés" : "Cambiar a español"}
+            className={`rounded-full px-3 py-2 text-[0.7rem] font-medium transition-colors lg:ml-4 ${
+              solid
+                ? "border-forest-800/20 text-forest-900"
+                : "border-white/40 text-white"
+            }`}
+          >
+            {lang === "es" ? "EN" : "ES"}
+          </button>
+        </div>
+      </div>
+
+      {/* Menú móvil */}
+      <div
+        id="menu-movil"
+        className={`overflow-hidden border-t border-forest-800/10 bg-cream transition-[max-height,opacity] lg:hidden ${
+          open ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
+        }`}
+        style={{ transitionDuration: "400ms" }}
+      >
+        <nav className="container-page flex flex-col gap-1 py-5" aria-label="Principal móvil">
+          {navLabels.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(item.href + "/");
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`rounded-xl px-4 py-3.5 text-base font-medium transition-colors ${
+                  active ? "bg-forest-800 text-sand-100" : "text-ink hover:bg-sand-200"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <a
+            href="https://wa.me/27828287674"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 rounded-xl bg-forest-800 px-4 py-3.5 text-center text-base font-semibold text-sand-100"
+          >
+            Consultar por WhatsApp
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
+
+  // Función de cambio de idioma - debe estar fuera del componente por cómo JSX funciona
+  // pero la puse aquí para mantenerlo simple. Actually, this won't work as written.
+  // The handleLangChange function is defined inside the component but used in the button onClick.
+  // This should work because it's defined before the return.
+}
+
+=== components\icons.tsx ===
+import type { SVGProps } from "react";
+
+type P = SVGProps<SVGSVGElement>;
+
+const base = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.5,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  viewBox: "0 0 24 24",
+};
+
+export const IconSafari = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M3 17c2.5-4 5-6 9-6s6.5 2 9 6" />
+    <circle cx="12" cy="7" r="3" />
+    <path d="M2 20h20" />
+  </svg>
+);
+
+export const IconMountain = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M3 19 10 7l4 6 2.5-3.5L21 19z" />
+    <path d="M8.5 11.5 10 9l1.7 2.6" />
+  </svg>
+);
+
+export const IconCulture = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4 20h16" />
+    <path d="M6 20V10m4 10V10m4 10V10m4 10V10" />
+    <path d="M3 10h18L12 4 3 10Z" />
+  </svg>
+);
+
+export const IconPrivate = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4 16v-3.2L6 8h12l2 4.8V16" />
+    <path d="M3 16h18" />
+    <circle cx="7.5" cy="17.5" r="1.5" />
+    <circle cx="16.5" cy="17.5" r="1.5" />
+  </svg>
+);
+
+export const IconPlane = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M10.5 20.5 12 15l7.5-2.5a2 2 0 1 0-1.4-3.7L12 10 6.5 3.5 4.5 4l3 7-4 1.5-2-1.5-1.5.5 2.5 3.5L4.5 17l2-1.5L10.5 20.5Z" />
+  </svg>
+);
+
+export const IconBed = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M3 18v-8m0 4h18v4" />
+    <path d="M3 12V7m0 5a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3" />
+    <path d="M21 18v-4a3 3 0 0 0-3-3" />
+    <circle cx="7.5" cy="9.5" r="1.5" />
+  </svg>
+);
+
+export const IconMeal = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M6 3v8a2 2 0 0 0 4 0V3M8 11v10" />
+    <path d="M17 3c-1.5 1.5-2 3.5-2 6 0 1.5.7 2.5 2 3v9" />
+  </svg>
+);
+
+export const IconCalendar = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M3 10h18M8 3v4m8-4v4" />
+  </svg>
+);
+
+export const IconPin = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
+    <circle cx="12" cy="10" r="2.5" />
+  </svg>
+);
+
+export const IconUsers = (p: P) => (
+  <svg {...base} {...p}>
+    <circle cx="9" cy="8" r="3.2" />
+    <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
+    <path d="M16 5.5a3.2 3.2 0 0 1 0 6.2M17.5 14.8c2.1.7 3.5 2.5 3.5 5.2" />
+  </svg>
+);
+
+export const IconGlobe = (p: P) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" />
+  </svg>
+);
+
+export const IconCompass = (p: P) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
+  </svg>
+);
+
+export const IconCheck = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="m4.5 12.5 5 5 10-11" />
+  </svg>
+);
+
+export const IconClose = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
+
+export const IconArrowRight = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4 12h16m-6-6 6 6-6 6" />
+  </svg>
+);
+
+export const IconArrowLeft = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M20 12H4m6-6-6 6 6 6" />
+  </svg>
+);
+
+export const IconSearch = (p: P) => (
+  <svg {...base} {...p}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4.3-4.3" />
+  </svg>
+);
+
+export const IconPhone = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4.5 5.5A1.5 1.5 0 0 1 6 4h2.2a1 1 0 0 1 1 .8l.7 3a1 1 0 0 1-.5 1.1L8 10.2a12 12 0 0 0 5.8 5.8l1.3-1.4a1 1 0 0 1 1.1-.5l3 .7a1 1 0 0 1 .8 1V18a1.5 1.5 0 0 1-1.5 1.5C10.6 19.5 4.5 13.4 4.5 5.5Z" />
+  </svg>
+);
+
+export const IconMail = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3.5 7 8.5 6 8.5-6" />
+  </svg>
+);
+
+export const IconQuote = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M9 7c-2.5 1.5-4 4-4 7v3h5v-5H6.5C6.7 10 7.6 8.6 9 7.7Zm10 0c-2.5 1.5-4 4-4 7v3h5v-5h-3.5C16.7 10 17.6 8.6 19 7.7Z" />
+  </svg>
+);
+
+export const IconCamera = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
+    <circle cx="12" cy="13" r="3.2" />
+  </svg>
+);
+
+
+=== components\ItineraryTimeline.tsx ===
+import Image from "next/image";
+import Link from "next/link";
+import Reveal from "./Reveal";
+import { IconArrowRight, IconCalendar, IconPin } from "./icons";
+import type { TripDay } from "@/types";
+
+interface Props {
+  days: TripDay[];
+  packageSlug: string;
+  compact?: boolean;
+}
+
+/** Línea de tiempo del itinerario: una tarjeta por día con enlace al detalle. */
+export default function ItineraryTimeline({ days, packageSlug, compact = false }: Props) {
+  return (
+    <ol className="relative">
+      {/* Línea vertical de la ruta */}
+      <span
+        aria-hidden
+        className="absolute left-[1.4rem] top-4 bottom-4 w-px bg-gradient-to-b from-forest-700/40 via-olive-500/40 to-transparent sm:left-[2.1rem]"
+      />
+
+      {days.map((d, i) => (
+        <Reveal key={d.id} delay={Math.min(i * 45, 260)} as="li">
+          <article className="group relative pl-12 sm:pl-20">
+            {/* Marcador del día */}
+            <span className="absolute left-0 top-4 grid h-11 w-11 place-items-center rounded-full border border-forest-800/20 bg-cream font-display text-sm font-semibold text-forest-800 transition-colors duration-500 group-hover:border-forest-800 group-hover:bg-forest-800 group-hover:text-sand-100 sm:left-2 sm:h-14 sm:w-14 sm:text-base">
+              {d.day}
+            </span>
+
+            <div
+              className={`mb-10 overflow-hidden rounded-3xl border border-forest-800/10 bg-white transition-all duration-500 hover:shadow-soft ${
+                compact ? "" : "sm:grid sm:grid-cols-12"
+              }`}
+            >
+              <div
+                className={`relative ${compact ? "aspect-[16/9]" : "aspect-[16/10] sm:col-span-4 sm:aspect-auto sm:min-h-[15rem]"}`}
+              >
+                <Image
+                  src={d.heroImage}
+                  alt={d.heroAlt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  loading={i < 2 ? "eager" : "lazy"}
+                />
+              </div>
+
+              <div className={`p-6 sm:p-8 ${compact ? "" : "sm:col-span-8"}`}>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-olive-600">
+                  <span className="flex items-center gap-1.5">
+                    <IconCalendar className="h-3.5 w-3.5" />
+                    {d.dateLabel}
+                  </span>
+                  <span className="flex items-center gap-1.5 text-earth-600">
+                    <IconPin className="h-3.5 w-3.5" />
+                    {d.destination}
+                  </span>
+                </div>
+
+                <h3 className="display-title mt-3 text-2xl text-forest-900 sm:text-[1.7rem]">
+                  {d.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{d.summary}</p>
+
+                {d.activities.length > 0 && !compact && (
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {d.activities.slice(0, 4).map((a) => (
+                      <li
+                        key={a}
+                        className="rounded-full bg-sand-200 px-3 py-1.5 text-[0.72rem] font-medium text-earth-700"
+                      >
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <Link
+                    href={`/viajes/${packageSlug}/itinerario/${d.id}`}
+                    className="group/btn inline-flex items-center gap-2 text-sm font-semibold text-forest-800 underline-offset-4 transition hover:underline"
+                  >
+                    Ver detalles del día {d.day}
+                    <IconArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+                  </Link>
+                  {d.lodgingPending && (
+                    <span className="rounded-full border border-earth-500/40 bg-sand-100 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-earth-600">
+                      Alojamiento por confirmar
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        </Reveal>
+      ))}
+    </ol>
+  );
+}
+
+
+=== components\LanguageSwitcher.tsx ===
+"use client";
+
+import { useEffect, useState } from "react";
+
+export function LanguageSwitcher({ defaultLang = "es", onLangChange }: { defaultLang?: "es" | "en"; onLangChange: (lang: "es" | "en") => void }) {
+  const [lang, setLang] = useState<"es" | "en">(defaultLang);
+
+  useEffect(() => {
+    // Persistir en localStorage
+    localStorage.setItem("viajandowild-lang", lang);
+    // Actualizar atributo html
+    document.documentElement.lang = lang;
+    onLangChange(lang);
+  }, [lang]);
+
+  return null;
+}
+
+=== components\Lightbox.tsx ===
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect } from "react";
+import { IconArrowLeft, IconArrowRight, IconClose } from "./icons";
+import type { GalleryImage } from "@/types";
+
+interface Props {
+  items: GalleryImage[];
+  index: number;
+  onClose: () => void;
+  onNavigate: (index: number) => void;
+}
+
+export default function Lightbox({ items, index, onClose, onNavigate }: Props) {
+  const item = items[index];
+
+  const prev = useCallback(() => {
+    if (!items.length) return;
+    onNavigate((index - 1 + items.length) % items.length);
+  }, [index, items.length, onNavigate]);
+
+  const next = useCallback(() => {
+    if (!items.length) return;
+    onNavigate((index + 1) % items.length);
+  }, [index, items.length, onNavigate]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") next();
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose, prev, next]);
+
+  if (!item) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-[70] flex flex-col bg-forest-950/97 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.title}
+      onClick={onClose}
+    >
+      <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sand-300/80">
+          {index + 1} / {items.length}
+        </p>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Cerrar vista ampliada"
+          className="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white transition hover:bg-white hover:text-forest-900"
+        >
+          <IconClose className="h-5 w-5" />
+        </button>
+      </div>
+
+      <div className="flex min-h-0 flex-1 items-center gap-2 px-2 sm:gap-4 sm:px-6" onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Fotografía anterior"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/25 text-white transition hover:bg-white hover:text-forest-900"
+        >
+          <IconArrowLeft className="h-5 w-5" />
+        </button>
+
+        <div className="relative mx-auto flex h-full w-full max-w-5xl flex-col items-center justify-center">
+          <div className="relative h-[62vh] w-full sm:h-[68vh]">
+            <Image
+              key={item.id}
+              src={item.src}
+              alt={item.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="object-contain"
+              quality={88}
+            />
+          </div>
+          <div className="mt-4 max-w-3xl px-2 text-center">
+            <p className="font-display text-lg text-white sm:text-xl">{item.title}</p>
+            <p className="mt-1.5 text-sm text-sand-300/80">
+              {[item.place, item.country, item.date].filter(Boolean).join(" · ")}
+            </p>
+            {item.description && (
+              <p className="mt-2 text-sm leading-relaxed text-sand-300/70">{item.description}</p>
+            )}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Fotografía siguiente"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/25 text-white transition hover:bg-white hover:text-forest-900"
+        >
+          <IconArrowRight className="h-5 w-5" />
+        </button>
+      </div>
+
+      <div className="px-4 py-4 text-center text-xs text-sand-300/60 sm:px-6">
+        Usa las flechas del teclado para navegar · Esc para cerrar
+      </div>
+    </div>
+  );
+}
+
+
+=== components\PageHero.tsx ===
+import Image from "next/image";
+import type { ReactNode } from "react";
+
+interface Props {
+  image: string;
+  alt: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  children?: ReactNode;
+  height?: "md" | "lg";
+  priority?: boolean;
+}
+
+/** Portada con fotografía panorámica, filtro oscuro y contenido legible. */
+export default function PageHero({
+  image,
+  alt,
+  eyebrow,
+  title,
+  description,
+  children,
+  height = "lg",
+  priority = false,
+}: Props) {
+  const h = height === "lg" ? "min-h-[68vh] sm:min-h-[76vh]" : "min-h-[46vh] sm:min-h-[52vh]";
+
+  return (
+    <section className={`relative isolate flex items-end overflow-hidden ${h}`}>
+      <Image
+        src={image}
+        alt={alt}
+        fill
+        priority={priority}
+        sizes="(max-width: 640px) 100vw, 33vw"
+        className="object-cover"
+        quality={82}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-forest-950/92 via-forest-950/55 to-forest-950/35" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,transparent_20%,rgba(10,26,17,0.55)_100%)]" />
+
+      <div className="container-page relative z-10 pb-14 pt-32 sm:pb-20 sm:pt-40">
+        {eyebrow && (
+          <p className="eyebrow text-olive-400">
+            <span className="h-px w-8 bg-olive-400/70" />
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="display-title mt-4 max-w-4xl text-4xl text-white sm:text-5xl lg:text-6xl">
+          {title}
+        </h1>
+        {description && (
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-200/90 sm:text-lg">
+            {description}
+          </p>
+        )}
+        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      </div>
+    </section>
+  );
+}
+
+
+=== components\PhotoMosaic.tsx ===
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import Lightbox from "./Lightbox";
+import Reveal from "./Reveal";
+import type { GalleryImage } from "@/types";
+
+interface Props {
+  images: GalleryImage[];
+  className?: string;
+}
+
+/** Mosaico de fotos destacadas con vista ampliada y navegación. */
+export default function PhotoMosaic({ images, className = "" }: Props) {
+  const [index, setIndex] = useState<number | null>(null);
+
+  if (images.length === 0) return null;
+
+  return (
+    <>
+      <div className={`grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 ${className}`}>
+        {images.map((img, i) => (
+          <Reveal
+            key={img.id}
+            delay={i * 60}
+            className={i === 0 || i === 3 ? "lg:row-span-2" : ""}
+          >
+            <button
+              type="button"
+              onClick={() => setIndex(i)}
+              className="group relative block h-full w-full overflow-hidden rounded-2xl bg-sand-200"
+              aria-label={`Ampliar ${img.title}`}
+            >
+              <div
+                className={`relative w-full ${
+                  i === 0 || i === 3
+                    ? "h-64 lg:h-full lg:min-h-[26rem]"
+                    : "h-44 sm:h-52 lg:h-[12.5rem]"
+                }`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 640px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-forest-950/0 transition-colors duration-500 group-hover:bg-forest-950/45" />
+                <span className="absolute bottom-3 left-3 translate-y-2 text-xs font-semibold uppercase tracking-[0.16em] text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                  {img.title}
+                </span>
+              </div>
+            </button>
+          </Reveal>
+        ))}
+      </div>
+
+      {index !== null && (
+        <Lightbox
+          items={images}
+          index={index}
+          onClose={() => setIndex(null)}
+          onNavigate={(i) => setIndex(i)}
+        />
+      )}
+    </>
+  );
+}
+
+
+=== components\Reveal.tsx ===
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+interface Props {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  as?: "div" | "section" | "li" | "article";
+}
+
+/** Aparecimiento suave al entrar en pantalla (respeta prefers-reduced-motion). */
+export default function Reveal({ children, className = "", delay = 0, as = "div" }: Props) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [visible, setVisible] = useState(false);
+  const Tag = as as "div";
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setVisible(true);
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <Tag
+      ref={ref as React.RefObject<HTMLDivElement>}
+      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+
+=== components\RouteMap.tsx ===
+import { LESOTHO_PATHS, MAP_VIEWBOX, SOUTH_AFRICA_PATHS, projectPoint } from "@/lib/geo";
+
+export interface Stop {
+  name: string;
+  lat: number;
+  lng: number;
+  description?: string;
+}
+
+interface Props {
+  stops: Stop[];
+  className?: string;
+}
+
+/**
+ * Mapa ilustrativo del recorrido: fronteras reales (Natural Earth, dominio público)
+ * y paradas proyectadas desde sus coordenadas geográficas verificables.
+ * No representa tiempos ni tramos exactos.
+ */
+export default function RouteMap({ stops, className = "" }: Props) {
+  const points = stops.map((s) => ({ ...s, ...projectPoint(s.lng, s.lat) }));
+  const line = points.map((p) => `${p.x},${p.y}`).join(" ");
+
+  return (
+    <div className={`relative overflow-hidden rounded-3xl bg-sand-200 ${className}`}>
+      <svg
+        viewBox={MAP_VIEWBOX}
+        role="img"
+        aria-label={`Mapa del recorrido por Sudáfrica: ${stops.map((s) => s.name).join(", ")}`}
+        className="h-auto w-full"
+      >
+        <defs>
+          <linearGradient id="mapSea" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#e8e0cf" />
+            <stop offset="100%" stopColor="#ded3bd" />
+          </linearGradient>
+          <filter id="mapShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="12" floodColor="#14301f" floodOpacity="0.18" />
+          </filter>
+        </defs>
+
+        <rect width="1000" height="900" fill="url(#mapSea)" />
+
+        {/* Retícula geográfica sutil */}
+        <g stroke="#c9bda4" strokeWidth="1" opacity="0.55">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <line key={`v${i}`} x1={(i + 1) * 111} y1="0" x2={(i + 1) * 111} y2="900" />
+          ))}
+          {Array.from({ length: 7 }).map((_, i) => (
+            <line key={`h${i}`} x1="0" y1={(i + 1) * 112} x2="1000" y2={(i + 1) * 112} />
+          ))}
+        </g>
+
+        <g filter="url(#mapShadow)">
+          {SOUTH_AFRICA_PATHS.map((d, i) => (
+            <path key={`za${i}`} d={d} fill="#f7f2e8" stroke="#14301f" strokeWidth="2.5" />
+          ))}
+          {LESOTHO_PATHS.map((d, i) => (
+            <path
+              key={`ls${i}`}
+              d={d}
+              fill="#efe7d8"
+              stroke="#14301f"
+              strokeWidth="2"
+              strokeDasharray="6 5"
+            />
+          ))}
+        </g>
+
+        {/* Ruta */}
+        <polyline
+          points={line}
+          fill="none"
+          stroke="#1c4030"
+          strokeWidth="4"
+          strokeDasharray="14 12"
+          strokeLinecap="round"
+          opacity="0.85"
+        />
+
+        {points.map((p, i) => (
+          <g key={p.name}>
+            <circle cx={p.x} cy={p.y} r="16" fill="#14301f" opacity="0.16" />
+            <circle cx={p.x} cy={p.y} r="9" fill="#14301f" stroke="#f7f2e8" strokeWidth="4" />
+            <text
+              x={p.x}
+              y={p.y - 26}
+              textAnchor="middle"
+              className="fill-[#14301f]"
+              style={{ fontFamily: "var(--font-display)", fontSize: 30, fontWeight: 600 }}
+            >
+              {p.name}
+            </text>
+            <text
+              x={p.x}
+              y={p.y + 46}
+              textAnchor="middle"
+              className="fill-[#5c4433]"
+              style={{ fontFamily: "var(--font-sans)", fontSize: 22, letterSpacing: 1 }}
+            >
+              {`Etapa ${i + 1}`}
+            </text>
+          </g>
+        ))}
+      </svg>
+
+      <p className="absolute bottom-3 left-4 text-[0.62rem] uppercase tracking-[0.2em] text-earth-600/70">
+        Mapa ilustrativo · ubicaciones geográficas reales
+      </p>
+    </div>
+  );
+}
+
+
+=== components\SectionHeading.tsx ===
+import Reveal from "./Reveal";
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  tone?: "dark" | "light";
+  className?: string;
+}
+
+export default function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  tone = "dark",
+  className = "",
+}: Props) {
+  const center = align === "center";
+  const light = tone === "light";
+
+  return (
+    <Reveal className={`${center ? "text-center" : ""} ${className}`}>
+      {eyebrow && (
+        <p className={`eyebrow ${center ? "justify-center" : ""} ${light ? "text-olive-400" : "text-olive-600"}`}>
+          <span className={`h-px w-8 ${light ? "bg-olive-400/70" : "bg-olive-600/60"}`} />
+          {eyebrow}
+        </p>
+      )}
+      <h2
+        className={`display-title mt-4 text-3xl sm:text-4xl lg:text-[2.9rem] ${
+          light ? "text-white" : "text-forest-900"
+        }`}
+      >
+        {title}
+      </h2>
+      {description && (
+        <p
+          className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-lg ${
+            center ? "mx-auto" : ""
+          } ${light ? "text-sand-200/85" : "text-ink-soft"}`}
+        >
+          {description}
+        </p>
+      )}
+    </Reveal>
+  );
+}
+
+
+=== components\WhatsAppCTA.tsx ===
+import { WhatsAppIcon } from "./Footer";
+import Reveal from "./Reveal";
+
+interface Props {
+  url: string;
+  title?: string;
+  text?: string;
+  label?: string;
+}
+
+/** Franja de conversión reutilizable. */
+export default function WhatsAppCTA({
+  url,
+  title = "¿Te gustaría descubrir África?",
+  text = "Cuéntanos qué tipo de experiencia estás buscando y conversemos sobre tu próximo viaje.",
+  label = "Hablar por WhatsApp",
+}: Props) {
+  return (
+    <section className="relative overflow-hidden bg-forest-900">
+      <div className="absolute inset-0 opacity-[0.14] [background-image:radial-gradient(circle_at_20%_20%,#9aa878_0,transparent_45%),radial-gradient(circle_at_80%_70%,#8a6a4b_0,transparent_45%)]" />
+      <div className="container-page relative py-16 sm:py-20">
+        <Reveal className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="display-title text-3xl text-white sm:text-4xl">{title}</h2>
+            <p className="mt-4 text-base leading-relaxed text-sand-200/85 sm:text-lg">{text}</p>
+          </div>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn inline-flex shrink-0 gap-3 bg-[#25D366] px-8 py-4 text-base font-semibold text-forest-950 transition hover:brightness-95 hover:shadow-soft"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            {label}
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+
+=== components\WhatsAppFloat.tsx ===
+import { WhatsAppIcon } from "./Footer";
+
+interface Props {
+  url: string;
+  label?: string;
+}
+
+/** Botón flotante de WhatsApp: visible pero discreto. */
+export default function WhatsAppFloat({ url, label = "Consultar por WhatsApp" }: Props) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="group fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-[#25D366] py-3.5 pl-4 pr-4 text-forest-950 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.55)] transition-all duration-300 hover:pr-6 sm:bottom-7 sm:right-7"
+    >
+      <span className="grid h-7 w-7 place-items-center">
+        <WhatsAppIcon className="h-7 w-7" />
+      </span>
+      <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-all duration-300 group-hover:max-w-[220px] group-hover:opacity-100">
+        {label}
+      </span>
+      <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-cream bg-white/90" />
+    </a>
+  );
+}
+
+
+=== lib\content.ts ===
+import fs from "node:fs";
+import path from "node:path";
+import type { Content, GalleryImage, GuideProfile, SiteSettings, TripPackage } from "@/types";
+
+const DATA_DIR = path.join(process.cwd(), "data");
+const PACKAGES_DIR = path.join(DATA_DIR, "packages");
+
+async function readJson<T>(file: string): Promise<T> {
+  const raw = await fs.promises.readFile(file, "utf8");
+  return JSON.parse(raw) as T;
+}
+
+async function readJsonIfExists<T>(file: string): Promise<T | null> {
+  try {
+    return await readJson<T>(file);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Lee el contenido editable (data/*.json y data/packages/*.json).
+ * revalidate=60: los cambios hechos desde el panel se reflejan en un minuto.
+ */
+export async function getContent(): Promise<Content> {
+  const [settings, guide, gallery] = await Promise.all([
+    readJson<SiteSettings>(path.join(DATA_DIR, "site.json")),
+    readJson<GuideProfile>(path.join(DATA_DIR, "guide.json")),
+    readJson<GalleryImage[]>(path.join(DATA_DIR, "gallery.json")),
+  ]);
+
+  let packages: TripPackage[] = [];
+  try {
+    const files = (await fs.promises.readdir(PACKAGES_DIR)).filter((f) => f.endsWith(".json"));
+    const loaded = await Promise.all(
+      files.map((f) => readJson<TripPackage>(path.join(PACKAGES_DIR, f))),
+    );
+    packages = loaded.sort((a, b) => a.name.localeCompare(b.name, "es"));
+  } catch {
+    packages = [];
+  }
+
+  const categories = Array.from(
+    new Set(gallery.map((g) => g.category).filter(Boolean)),
+  ).sort((a, b) => a.localeCompare(b, "es"));
+
+  return { settings, guide, packages, gallery, galleryCategories: categories };
+}
+
+export async function getPackages(): Promise<TripPackage[]> {
+  const c = await getContent();
+  return c.packages.filter((p) => p.status === "published");
+}
+
+export async function getPackage(slug: string): Promise<TripPackage | null> {
+  const c = await getContent();
+  return c.packages.find((p) => p.slug === slug) ?? null;
+}
+
+export async function getMainPackage(): Promise<TripPackage | null> {
+  const list = await getPackages();
+  return list[0] ?? null;
+}
+
+export function formatDateLong(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  const meses = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+  ];
+  return `${d} de ${meses[m - 1]} de ${y}`;
+}
+
+export function formatDateShort(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
+}
+
+export function getGalleryImage(id: string, gallery: GalleryImage[]): GalleryImage | undefined {
+  return gallery.find((g) => g.id === id);
+}
+
+
+=== lib\geo.ts ===
+// Generado por scripts/gen_map.py — fronteras: johan/world.geo.json (Natural Earth, dominio público).
+// Proyección equirectangular sencilla para el mapa ilustrativo del recorrido.
+
+export const MAP_VIEWBOX = "0 0 1000 900";
+
+export const SOUTH_AFRICA_PATHS: string[] = ["M 886.9 483.8 L 875.7 493.5 L 851.5 527.3 L 835.6 561.6 L 803.2 609.4 L 738.6 678.1 L 698.3 718.1 L 655.1 748.5 L 595.4 774.3 L 566.3 777.8 L 558.9 796.3 L 524.2 786.5 L 495.9 799.1 L 433.9 786.3 L 399.3 794.4 L 375.7 790.9 L 316.7 817.3 L 267.9 827.8 L 232.6 853.0 L 206.7 854.6 L 182.5 830.8 L 163.2 829.6 L 138.6 799.9 L 135.9 809.1 L 128.3 791.2 L 128.6 752.1 L 110.0 707.4 L 128.5 695.3 L 127.0 644.1 L 89.5 581.7 L 60.8 525.2 L 60.7 525.1 L 19.7 438.4 L 47.1 405.5 L 69.7 423.7 L 79.3 452.2 L 104.9 457.1 L 140.9 469.7 L 171.6 464.8 L 222.6 430.7 L 222.6 184.5 L 238.0 194.5 L 271.9 257.9 L 266.7 298.5 L 279.4 321.9 L 320.3 315.1 L 348.9 285.4 L 376.0 265.3 L 390.0 233.4 L 417.8 217.9 L 441.9 226.0 L 469.2 244.7 L 515.7 248.0 L 552.3 232.5 L 558.0 211.7 L 568.1 179.8 L 599.2 174.4 L 616.4 149.4 L 635.4 105.0 L 686.7 55.2 L 767.6 6.1 L 790.8 6.8 L 818.5 18.1 L 837.7 10.1 L 868.1 16.8 L 895.5 110.6 L 910.3 158.0 L 900.1 232.3 L 905.0 256.2 L 876.2 244.0 L 859.7 248.8 L 854.3 268.2 L 838.7 293.2 L 839.2 316.3 L 873.3 352.4 L 906.7 345.2 L 918.4 315.6 L 961.7 316.1 L 947.4 364.7 L 940.7 420.1 L 925.9 450.2 L 886.9 483.8 Z"];
+
+export const LESOTHO_PATHS: string[] = ["M 741.6 463.7 L 761.4 483.8 L 743.9 516.3 L 734.2 538.0 L 702.3 548.4 L 691.8 569.7 L 671.4 576.3 L 628.5 525.1 L 659.0 482.8 L 690.0 456.8 L 716.7 443.2 L 741.6 463.7 Z"];
+
+const LNG0 = 16.0;
+const LNG1 = 33.5;
+const LAT_TOP = -22.0;
+const LAT_BOTTOM = -35.5;
+
+/** Convierte coordenadas geográficas reales a puntos del SVG. */
+export function projectPoint(lng: number, lat: number): { x: number; y: number } {
+  const x = ((lng - LNG0) / (LNG1 - LNG0)) * 1000;
+  const y = ((lat - LAT_TOP) / (LAT_BOTTOM - LAT_TOP)) * 900;
+  return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+}
+
+
+=== lib\whatsapp.ts ===
+/** Enlaces de WhatsApp con mensajes predefinidos por sección (URL-encoded). */
+
+export const WA_NUMBER = "56934003592";
+
+export function waLink(message: string, number: string = WA_NUMBER): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
+export const WA_MESSAGES = {
+  general: "Hola, quisiera recibir información sobre los viajes privados por África.",
+  package: (name: string, duration: string) =>
+    `Hola, me interesa el paquete ${name} de ${duration}. ¿Podrían enviarme más información?`,
+  itinerary: (name: string) =>
+    `Hola, quisiera ver el itinerario completo del viaje ${name}. ¿Podrían enviármelo?`,
+  day: (day: number, destination: string) =>
+    `Hola, quisiera conocer más detalles sobre la experiencia del día ${day} (${destination}) del viaje por Sudáfrica.`,
+  guide: "Hola, quisiera hablar con Marcos sobre un viaje privado por África.",
+  gallery: "Hola, vi la galería de fotografías y me interesa organizar un viaje por África.",
+  quote: "Hola, quisiera solicitar una cotización personalizada para un viaje privado por África.",
+  custom: (text: string) => text,
+};
+
+
+=== types.ts ===
+/* Tipos del contenido editable (data/content.json) */
+
+export interface SiteSettings {
+  brandName: string;
+  brandShort: string;
+  tagline: string;
+  description: string;
+  whatsappNumber: string; // solo digitos: 56934003592
+  whatsappDisplay: string;
+  email: string;
+  website: string;
+  oldSiteUrl: string;
+  copyright: string;
+  /** Redes sociales reales y verificables. Vacío = no se muestran. */
+  socials: { name: string; url: string }[];
+  /** Estado del precio: oculto hasta confirmación del administrador */
+  priceStatus: "on_request" | "published";
+  priceNote: string;
+}
+
+export interface GalleryImage {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  place: string;
+  country: string;
+  date: string; // ISO o ""
+  category: string;
+  tags: string[];
+  description?: string;
+}
+
+export interface DayImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface TripDay {
+  id: string; // dia-1 ... dia-12
+  day: number;
+  date: string; // 2027-04-10
+  dateLabel: string; // 10 de abril de 2027
+  destination: string;
+  title: string;
+  summary: string;
+  description: string[];
+  activities: string[];
+  lodging?: string;
+  /** true cuando el dato proviene de fuentes que difieren y requiere confirmación */
+  lodgingPending?: boolean;
+  meals: string[];
+  transport: string;
+  notes?: string[];
+  heroImage: string;
+  heroAlt: string;
+  gallery: DayImage[];
+}
+
+export interface Hotel {
+  id: string;
+  name: string;
+  city: string;
+  description: string;
+  services: string[];
+  image: string;
+  imageAlt: string;
+  pending?: boolean;
+  pendingNote?: string;
+}
+
+export interface RouteStop {
+  name: string;
+  description?: string;
+  lat: number;
+  lng: number;
+}
+
+export interface TripPackage {
+  slug: string;
+  name: string;
+  eyebrow: string;
+  subtitle: string;
+  status: "published" | "draft";
+  duration: string;
+  startDate: string;
+  endDate: string;
+  startCity: string;
+  endCity: string;
+  travelType: string;
+  transport: string;
+  guideLanguage: string;
+  heroImage: string;
+  heroAlt: string;
+  intro: string[];
+  destinations: string[];
+  route: RouteStop[];
+  highlights: { title: string; text: string; icon: string }[];
+  days: TripDay[];
+  includes: string[];
+  excludes: string[];
+  hotels: Hotel[];
+  gallery: string[]; // ids de images de la galeria
+}
+
+export interface GuideProfile {
+  name: string;
+  role: string;
+  heroImage: string;
+  heroAlt: string;
+  photos: { src: string; alt: string; caption?: string }[];
+  lead: string;
+  story: string[];
+  languages: string[];
+  style: string;
+  motto: string;
+  experience: { label: string; value: string }[];
+  activities: string[];
+  cvUrl: string;
+}
+
+export interface Content {
+  settings: SiteSettings;
+  guide: GuideProfile;
+  packages: TripPackage[];
+  gallery: GalleryImage[];
+  galleryCategories: string[];
+}
+

@@ -1,0 +1,442 @@
+{
+  "slug": "lo-mejor-de-sud-africa",
+  "name": "Lo Mejor de Sudáfrica",
+  "eyebrow": "Paquete destacado",
+  "subtitle": "12 días descubriendo ciudades, naturaleza, paisajes extraordinarios y safaris inolvidables.",
+  "status": "published",
+  "duration": "12 días",
+  "startDate": "2027-04-10",
+  "endDate": "2027-04-21",
+  "startCity": "Ciudad del Cabo",
+  "endCity": "Johannesburgo",
+  "travelType": "Privado y personalizado",
+  "transport": "Aéreo y terrestre",
+  "guideLanguage": "Español",
+  "heroImage": "/images/viajes/sud-africa-hero.jpg",
+  "heroAlt": "Paisaje de Sudáfrica al atardecer, recorrido de Lo Mejor de Sudáfrica",
+  "intro": [
+    "Un recorrido de 12 días por lo más destacado de Sudáfrica: desde la Ciudad del Cabo y su península, pasando por el interior del Karoo y la costa de Knysna, hasta los safaris del Parque Nacional Kruger, la Ruta Panorama y Johannesburgo.",
+    "El viaje comienza en Ciudad del Cabo y termina en Johannesburgo, con transporte privado por tierra y vuelos regionales, acompañados por un guía de habla hispana durante toda la experiencia."
+  ],
+  "destinations": [
+    "Ciudad del Cabo",
+    "Oudtshoorn",
+    "Knysna",
+    "Parque Nacional Kruger",
+    "Graskop y Ruta Panorama",
+    "Johannesburgo"
+  ],
+  "route": [
+    { "name": "Ciudad del Cabo", "lat": -33.9249, "lng": 18.4241, "description": "Días 1 a 3 · llegada, tour de ciudad y península del Cabo" },
+    { "name": "Oudtshoorn", "lat": -33.6, "lng": 22.2, "description": "Día 4 · cuevas de Cango y granja de avestruces" },
+    { "name": "Knysna", "lat": -34.0363, "lng": 23.0472, "description": "Días 5 y 6 · reserva Featherbed y Parque Nacional Tsitsikamma" },
+    { "name": "Kruger", "lat": -24.676, "lng": 31.79, "description": "Días 7 y 8 · safaris en vehículo abierto" },
+    { "name": "Graskop", "lat": -24.929, "lng": 30.67, "description": "Día 9 · Ruta Panorama y cañón del río Blyde" },
+    { "name": "Johannesburgo", "lat": -26.2041, "lng": 28.0473, "description": "Días 10 a 12 · Sandton, Soweto y regreso" }
+  ],
+  "highlights": [
+    { "title": "Safari en Kruger", "text": "Dos jornadas de safari en vehículo abierto para observar la vida salvaje del parque.", "icon": "safari" },
+    { "title": "Naturaleza y paisajes", "text": "Península del Cabo, reserva Featherbed, bosques de Tsitsikamma y la Ruta Panorama.", "icon": "nature" },
+    { "title": "Cultura e historia", "text": "Ciudad del Cabo, distrito histórico de Soweto y las historias del apartheid.", "icon": "culture" },
+    { "title": "Viaje privado", "text": "Vehículo privado durante todo el recorrido, con ritmo y horarios flexibles.", "icon": "private" },
+    { "title": "Guía en español", "text": "Acompañamiento permanente de un guía de habla hispana con experiencia en la región.", "icon": "guide" },
+    { "title": "Transporte combinado", "text": "Vuelos regionales y traslados terrestres organizados de principio a fin.", "icon": "plane" }
+  ],
+  "days": [
+    {
+      "id": "dia-1",
+      "day": 1,
+      "date": "2027-04-10",
+      "dateLabel": "10 de abril de 2027",
+      "destination": "Ciudad del Cabo",
+      "title": "Llegada a Sudáfrica y primer contacto con el Cabo",
+      "summary": "Llegada a Johannesburgo y vuelo de conexión a Ciudad del Cabo, donde el guía espera en el aeropuerto.",
+      "description": [
+        "Llegada a Sudáfrica y conexión aérea hacia Ciudad del Cabo. El guía estará esperando en el aeropuerto para trasladar a los viajeros al hotel, donde podrán descansar y prepararse para comenzar el recorrido.",
+        "El resto del día queda libre para explorar el entorno del hotel y prepararse para el comienzo del viaje."
+      ],
+      "activities": ["Llegada a Johannesburgo", "Vuelo de conexión a Ciudad del Cabo", "Traslado privado al hotel"],
+      "lodging": "Cape Town Lodge",
+      "meals": ["La cena en el hotel es por cuenta del viajero"],
+      "transport": "Transporte privado",
+      "notes": ["Alojamiento indicado en el itinerario: Cape Town Lodge."],
+      "heroImage": "/images/dias/dia-01.jpg",
+      "heroAlt": "Vista de Ciudad del Cabo y la Montaña de la Mesa",
+      "gallery": [
+        { "src": "/images/dias/dia-01a.jpg", "alt": "Panorámica urbana de Ciudad del Cabo", "caption": "Ciudad del Cabo" },
+        { "src": "/images/dias/dia-01b.jpg", "alt": "Montaña de la Mesa sobre Ciudad del Cabo", "caption": "Montaña de la Mesa" }
+      ]
+    },
+    {
+      "id": "dia-2",
+      "day": 2,
+      "date": "2027-04-11",
+      "dateLabel": "11 de abril de 2027",
+      "destination": "Ciudad del Cabo",
+      "title": "La ciudad bajo la Montaña de la Mesa",
+      "summary": "Tour por los lugares culturales e históricos de Ciudad del Cabo, con visita a Table Mountain y cena en el Waterfront.",
+      "description": [
+        "Recorrido por los principales lugares culturales e históricos de Ciudad del Cabo, descubriendo sus paisajes, su historia y su arquitectura.",
+        "El itinerario incluye Table Mountain, el barrio de Bo-Kaap, Distrito 6, los Jardines de la Compañía y el mercado artesanal de Green Market."
+      ],
+      "activities": ["Tour de la ciudad", "Visita a Table Mountain", "Bo-Kaap", "Distrito 6", "Jardines de la Compañía", "Green Market"],
+      "lodging": "Cape Town Lodge",
+      "meals": ["Cena incluida en el Waterfront, restaurante Karibu"],
+      "transport": "Transporte privado",
+      "heroImage": "/images/dias/dia-02.jpg",
+      "heroAlt": "Table Mountain sobre la ciudad de Ciudad del Cabo",
+      "gallery": [
+        { "src": "/images/dias/dia-02a.jpg", "alt": "Calles coloridas del barrio Bo-Kaap", "caption": "Bo-Kaap" },
+        { "src": "/images/dias/dia-02b.jpg", "alt": "V&A Waterfront de Ciudad del Cabo", "caption": "Waterfront" },
+        { "src": "/images/dias/dia-02c.jpg", "alt": "Jardines de la Compañía en Ciudad del Cabo", "caption": "Jardines de la Compañía" }
+      ]
+    },
+    {
+      "id": "dia-3",
+      "day": 3,
+      "date": "2027-04-12",
+      "dateLabel": "12 de abril de 2027",
+      "destination": "Península del Cabo",
+      "title": "Un recorrido por algunos de los paisajes costeros más impresionantes de Sudáfrica",
+      "summary": "Excursión de día completo por la península: Cape Point, pingüinos de Boulders, Chapman's Peak y el Cabo de Buena Esperanza.",
+      "description": [
+        "Excursión de día completo por la península. El recorrido avanza por la costa atlántica hasta llegar a la punta del Cabo y al Cabo de Buena Esperanza.",
+        "Los viajeros podrán descubrir Hout Bay, Chapman's Peak, los pingüinos de Boulders y Simon's Town.",
+        "La visita incluye la reserva de Cape Point y la posibilidad de conocer el faro con vistas panorámicas de 360 grados."
+      ],
+      "activities": ["Cape Point", "Pingüinos de Boulders", "Hout Bay", "Chapman's Peak", "Cabo de Buena Esperanza", "Simon's Town"],
+      "lodging": "Cape Town Lodge",
+      "meals": ["Cena incluida en el restaurante del Oro, en el Waterfront"],
+      "transport": "Transporte privado",
+      "heroImage": "/images/dias/dia-03.jpg",
+      "heroAlt": "Acantilados de Cape Point sobre el océano Atlántico",
+      "gallery": [
+        { "src": "/images/dias/dia-03a.jpg", "alt": "Colonia de pingüinos en la playa de Boulders", "caption": "Pingüinos de Boulders" },
+        { "src": "/images/dias/dia-03b.jpg", "alt": "Carretera costera de Chapman's Peak", "caption": "Chapman's Peak" },
+        { "src": "/images/dias/dia-03c.jpg", "alt": "Cabo de Buena Esperanza visto desde la costa", "caption": "Cabo de Buena Esperanza" }
+      ]
+    },
+    {
+      "id": "dia-4",
+      "day": 4,
+      "date": "2027-04-13",
+      "dateLabel": "13 de abril de 2027",
+      "destination": "Oudtshoorn",
+      "title": "Cango, avestruces y el paisaje del Karoo",
+      "summary": "Viaje a Oudtshoorn, visita a las cuevas de Cango y a una granja de avestruces con almuerzo.",
+      "description": [
+        "Viaje hacia Oudtshoorn, conocida por su historia relacionada con la industria de las plumas de avestruz y ubicada en el medio del desierto del Karoo.",
+        "Visita a las impresionantes Cuevas de Cango, reconocidas por sus formaciones naturales de millones de años.",
+        "Posteriormente, visita a una granja de avestruces, donde los viajeros podrán conocer e interactuar con estos animales. El itinerario menciona un almuerzo durante la visita a la granja."
+      ],
+      "activities": ["Safari Ostrich", "Interacción con avestruces", "Cuevas de Cango"],
+      "lodging": "Hlangana Lodge",
+      "meals": ["Almuerzo durante la visita a la granja de avestruces", "Cena en restaurante local por cuenta del viajero"],
+      "transport": "Transporte privado",
+      "heroImage": "/images/dias/dia-04.jpg",
+      "heroAlt": "Formaciones de las cuevas de Cango en Oudtshoorn",
+      "gallery": [
+        { "src": "/images/dias/dia-04a.jpg", "alt": "Avestruces en una granja de Oudtshoorn", "caption": "Granja de avestruces" },
+        { "src": "/images/dias/dia-04b.jpg", "alt": "Paisaje árido del desierto del Karoo", "caption": "Desierto del Karoo" }
+      ]
+    },
+    {
+      "id": "dia-5",
+      "day": 5,
+      "date": "2027-04-14",
+      "dateLabel": "14 de abril de 2027",
+      "destination": "Knysna",
+      "title": "Knysna, ferry y la reserva Featherbed",
+      "summary": "Viaje por tierra a Knysna, recorrido en ferry por el estuario y caminata de 1,5 km en la reserva Featherbed.",
+      "description": [
+        "Viaje por tierra hacia Knysna. La experiencia incluye un recorrido en ferry por el estuario de Knysna y traslado hacia la Reserva Natural Featherbed.",
+        "Se realizará una caminata de aproximadamente 1,5 km por un sendero de la reserva, disfrutando de sus paisajes naturales y de las vistas del Knysna Heads, donde el mar entra al estuario.",
+        "El itinerario menciona un almuerzo junto al estuario al finalizar la caminata."
+      ],
+      "activities": ["Visita a la Reserva Natural Featherbed", "Ferry por el estuario de Knysna", "Caminata de 1,5 km"],
+      "lodging": "Knysna Log Inn",
+      "meals": ["Almuerzo junto al estuario", "Cena en uno de los restaurantes del Waterfront por cuenta del viajero"],
+      "transport": "Transporte privado",
+      "heroImage": "/images/dias/dia-05.jpg",
+      "heroAlt": "Los Knysna Heads, entrada del mar al estuario de Knysna",
+      "gallery": [
+        { "src": "/images/dias/dia-05a.jpg", "alt": "Estuario de Knysna visto desde el agua", "caption": "Estuario de Knysna" },
+        { "src": "/images/dias/dia-05b.jpg", "alt": "Sendero natural en la reserva Featherbed", "caption": "Reserva Featherbed" },
+        { "src": "/images/dias/dia-05c.jpg", "alt": "Costa de Knysna", "caption": "Costa de Knysna" }
+      ]
+    },
+    {
+      "id": "dia-6",
+      "day": 6,
+      "date": "2027-04-15",
+      "dateLabel": "15 de abril de 2027",
+      "destination": "Knysna / Parque Nacional Tsitsikamma",
+      "title": "Bosques indígenas y la desembocadura del río Storms",
+      "summary": "Caminata hacia los puentes colgantes sobre la desembocadura del río Storms, en el Parque Nacional Tsitsikamma.",
+      "description": [
+        "Visita a los bosques indígenas del Parque Nacional Tsitsikamma, el parque más antiguo del país.",
+        "El recorrido contempla una caminata hacia los puentes colgantes ubicados sobre la desembocadura del río Storms.",
+        "También se menciona la posibilidad de conocer el lugar donde se encuentra uno de los saltos bungee desde puente más altos del mundo."
+      ],
+      "activities": ["Parque Nacional Tsitsikamma", "Puentes colgantes sobre el río Storms", "Desembocadura del río Storms"],
+      "lodging": "Knysna Log Inn",
+      "meals": ["Cena incluida en el restaurante South 34, especializado en comida de mar"],
+      "transport": "Transporte privado",
+      "heroImage": "/images/dias/dia-06.jpg",
+      "heroAlt": "Puentes colgantes sobre la desembocadura del río Storms en Tsitsikamma",
+      "gallery": [
+        { "src": "/images/dias/dia-06a.jpg", "alt": "Bosque indígena del Parque Nacional Tsitsikamma", "caption": "Parque Nacional Tsitsikamma" },
+        { "src": "/images/dias/dia-06b.jpg", "alt": "Costa rocosa de Tsitsikamma", "caption": "Costa de Tsitsikamma" }
+      ]
+    },
+    {
+      "id": "dia-7",
+      "day": 7,
+      "date": "2027-04-16",
+      "dateLabel": "16 de abril de 2027",
+      "destination": "Kruger",
+      "title": "Vuelo a Kruger y primer safari en vehículo abierto",
+      "summary": "Vuelo hacia la región de Kruger y safari de medio día en vehículo abierto por la tarde.",
+      "description": [
+        "Vuelo hacia la región del Parque Nacional Kruger para comenzar la experiencia de safari.",
+        "Durante la tarde se realizará un safari en vehículo abierto, buscando observar la vida salvaje y conocer la diversidad natural del parque.",
+        "El itinerario describe el Parque Kruger como un espacio de gran extensión y diversidad ecológica."
+      ],
+      "activities": ["Vuelo hacia la zona de Kruger", "Traslado al aeropuerto", "Safari de medio día en vehículo abierto"],
+      "lodging": "Kruger Park Hotel",
+      "lodgingPending": true,
+      "meals": ["Cena incluida en el Boma del hotel"],
+      "transport": "Transporte privado y vuelo regional",
+      "notes": [
+        "Alojamiento pendiente de confirmación: el detalle diario indica «Kruger Park Hotel» y el listado general indica «Protea Hotel by Marriott Kruger Gate»."
+      ],
+      "heroImage": "/images/dias/dia-07.jpg",
+      "heroAlt": "Safari en vehículo abierto en el Parque Nacional Kruger",
+      "gallery": [
+        { "src": "/images/dias/dia-07a.jpg", "alt": "Elefantes en el Parque Kruger", "caption": "Parque Nacional Kruger" },
+        { "src": "/images/dias/dia-07b.jpg", "alt": "Vehículo de safari al atardecer", "caption": "Safari de tarde" },
+        { "src": "/images/dias/dia-07c.jpg", "alt": "Paisaje de sabana en Kruger", "caption": "Sabana de Kruger" }
+      ]
+    },
+    {
+      "id": "dia-8",
+      "day": 8,
+      "date": "2027-04-17",
+      "dateLabel": "17 de abril de 2027",
+      "destination": "Kruger",
+      "title": "Safari de día completo en el Parque Kruger",
+      "summary": "Jornada completa recorriendo el entorno natural del parque en busca de vida salvaje.",
+      "description": [
+        "Continuación de la experiencia de safari, recorriendo el entorno natural del Parque Kruger para observar la vida salvaje y disfrutar de sus paisajes.",
+        "Una jornada dedicada a la naturaleza, con tiempo para detenerse, observar y dejarse sorprender por lo que el parque ofrece."
+      ],
+      "activities": ["Safari de día completo"],
+      "lodging": "Kruger Park Hotel",
+      "lodgingPending": true,
+      "meals": ["Cena incluida en el Boma del hotel"],
+      "transport": "Transporte privado",
+      "notes": [
+        "Alojamiento pendiente de confirmación: el detalle diario indica «Kruger Park Hotel» y el listado general indica «Protea Hotel by Marriott Kruger Gate»."
+      ],
+      "heroImage": "/images/dias/dia-08.jpg",
+      "heroAlt": "Fauna africana observada durante el safari en Kruger",
+      "gallery": [
+        { "src": "/images/dias/dia-08a.jpg", "alt": "Jirafas en la sabana del Parque Kruger", "caption": "Jirafas" },
+        { "src": "/images/dias/dia-08b.jpg", "alt": "Cebras en el Parque Nacional Kruger", "caption": "Cebras" },
+        { "src": "/images/dias/dia-08c.jpg", "alt": "Amanecer sobre el Parque Kruger", "caption": "Amanecer en Kruger" }
+      ]
+    },
+    {
+      "id": "dia-9",
+      "day": 9,
+      "date": "2027-04-18",
+      "dateLabel": "18 de abril de 2027",
+      "destination": "Graskop",
+      "title": "La Ruta Panorama y el cañón del río Blyde",
+      "summary": "Recorrido por una de las rutas paisajísticas más destacadas de Sudáfrica, con God's Window y Three Rondavels.",
+      "description": [
+        "Recorrido por la famosa Ruta Panorama, una de las rutas paisajísticas más destacadas de Sudáfrica.",
+        "Durante el recorrido se podrán contemplar vistas del cañón del río Blyde y visitar algunos de sus principales puntos panorámicos.",
+        "Entre los lugares mencionados se encuentran God's Window (Ventana de Dios), Three Rondavels (Tres Chozas) y Bourke's Luck Potholes (Marmitas de erosión de Bourke)."
+      ],
+      "activities": ["Ruta Panorama", "God's Window", "Three Rondavels", "Bourke's Luck Potholes", "Cañón del río Blyde"],
+      "lodging": "Graskop Hotel",
+      "meals": ["Cena en restaurante local por cuenta del viajero"],
+      "transport": "Transporte privado",
+      "heroImage": "/images/dias/dia-09.jpg",
+      "heroAlt": "Vista del cañón del río Blyde en la Ruta Panorama",
+      "gallery": [
+        { "src": "/images/dias/dia-09a.jpg", "alt": "God's Window sobre el valle de Lowveld", "caption": "God's Window" },
+        { "src": "/images/dias/dia-09b.jpg", "alt": "Three Rondavels en la Ruta Panorama", "caption": "Three Rondavels" },
+        { "src": "/images/dias/dia-09c.jpg", "alt": "Formaciones rocosas de Bourke's Luck Potholes", "caption": "Bourke's Luck Potholes" }
+      ]
+    },
+    {
+      "id": "dia-10",
+      "day": 10,
+      "date": "2027-04-19",
+      "dateLabel": "19 de abril de 2027",
+      "destination": "Johannesburgo",
+      "title": "Hacia Johannesburgo, con parada en el camino",
+      "summary": "Traslado terrestre a Johannesburgo con parada de observación de animales y visita al centro de Sandton y Mandela Square.",
+      "description": [
+        "Traslado terrestre hacia Johannesburgo, con una parada en un lugar de observación de animales mencionado en el itinerario, pero cuyo nombre no está especificado en el documento.",
+        "A la llegada se podrá visitar el centro de Sandton y Mandela Square."
+      ],
+      "activities": ["Viaje por tierra a Johannesburgo", "Parada de observación de animales", "Centro de Sandton", "Mandela Square"],
+      "lodging": "Balalaika o equivalente",
+      "lodgingPending": true,
+      "meals": ["Cena en el hotel o en un restaurante de la zona por cuenta del viajero"],
+      "transport": "Transporte privado",
+      "notes": [
+        "Nombre de la parada intermedia: pendiente de confirmación (el documento no lo especifica).",
+        "Alojamiento pendiente de confirmación: el detalle diario indica «Balalaika o equivalente» y el listado general indica «Protea Hotel by Marriott Johannesburg Balalaika Sandton»."
+      ],
+      "heroImage": "/images/dias/dia-10.jpg",
+      "heroAlt": "Carretera de Sudáfrica durante el traslado terrestre",
+      "gallery": []
+    },
+    {
+      "id": "dia-11",
+      "day": 11,
+      "date": "2027-04-20",
+      "dateLabel": "20 de abril de 2027",
+      "destination": "Johannesburgo",
+      "title": "Soweto: historia y memoria",
+      "summary": "Visita a Soweto, lugar clave en la historia de la lucha contra el apartheid.",
+      "description": [
+        "Visita a Soweto, de gran importancia histórica en Sudáfrica.",
+        "El recorrido permitirá conocer lugares relacionados con la historia de la lucha contra el apartheid.",
+        "El itinerario menciona la visita a la casa de Nelson Mandela y otros lugares históricos."
+      ],
+      "activities": ["Tour de Soweto", "Casa de Nelson Mandela", "Lugares históricos de Soweto"],
+      "lodging": "Balalaika o equivalente",
+      "lodgingPending": true,
+      "meals": ["Cena incluida en el hotel"],
+      "transport": "Transporte privado",
+      "notes": ["Alojamiento pendiente de confirmación, igual que en el día 10."],
+      "heroImage": "/images/dias/dia-11.jpg",
+      "heroAlt": "Homenaje a Nelson Mandela, cuya casa se visita en Soweto",
+      "gallery": [
+        { "src": "/images/dias/dia-11a.jpg", "alt": "El guía acompañado por una familia durante un viaje por África", "caption": "Encuentros en el camino" }
+      ]
+    },
+    {
+      "id": "dia-12",
+      "day": 12,
+      "date": "2027-04-21",
+      "dateLabel": "21 de abril de 2027",
+      "destination": "Regreso a casa",
+      "title": "Último día: traslado al aeropuerto",
+      "summary": "Traslado privado al aeropuerto de Johannesburgo para tomar el vuelo de regreso.",
+      "description": [
+        "Traslado privado al aeropuerto de Johannesburgo para tomar el vuelo de regreso al país de origen.",
+        "El documento no especifica el destino final del vuelo ni un alojamiento para esta jornada."
+      ],
+      "activities": ["Traslado al aeropuerto de Johannesburgo"],
+      "meals": [],
+      "transport": "Transporte privado",
+      "notes": ["El itinerario no indica alojamiento ni destino final del vuelo para este día."],
+      "heroImage": "/images/dias/dia-12.jpg",
+      "heroAlt": "Amanecer sobre Sudáfrica, final del viaje",
+      "gallery": [
+        { "src": "/images/dias/dia-12a.jpg", "alt": "Vista aérea de Sudáfrica al atardecer", "caption": "Despedida de Sudáfrica" }
+      ]
+    }
+  ],
+  "includes": [
+    "Transporte terrestre privado durante todo el recorrido.",
+    "Vuelos regionales en clase económica.",
+    "Alojamiento en hoteles y lodges de cuatro estrellas, según las condiciones de la cotización.",
+    "Desayunos y cenas mencionados en el itinerario durante el viaje.",
+    "Guía de habla hispana.",
+    "Todas las actividades mencionadas en el itinerario.",
+    "Entradas a los parques nacionales.",
+    "Propinas para los porteros durante el viaje."
+  ],
+  "excludes": [
+    "Propinas para guías y asistentes.",
+    "Bebidas y tragos durante las comidas y el viaje.",
+    "Visados.",
+    "Seguros de viaje y seguros médicos.",
+    "Transporte adicional fuera del itinerario."
+  ],
+  "hotels": [
+    {
+      "id": "cape-town-lodge",
+      "name": "Cape Town Lodge Hotel",
+      "city": "Ciudad del Cabo",
+      "description": "Establecimiento de cuatro estrellas situado en el corazón de Ciudad del Cabo, con fácil acceso a atracciones como el V&A Waterfront, Table Mountain y los jardines Kirstenbosch. Cuenta con 123 habitaciones, algunas con vistas a la Montaña de la Mesa o al horizonte de la ciudad.",
+      "services": ["Piscina en la azotea", "Gimnasio", "Comedor en el lugar", "Wi-Fi gratuito"],
+      "image": "/images/hoteles/cape-town-lodge.jpg",
+      "imageAlt": "Fachada del Cape Town Lodge Hotel en Ciudad del Cabo"
+    },
+    {
+      "id": "hlangana-lodge",
+      "name": "Hlangana Lodge",
+      "city": "Oudtshoorn",
+      "description": "Casa de huéspedes boutique ubicada en Oudtshoorn, a un kilómetro del centro de la ciudad y cerca de las cuevas de Cango y las granjas de avestruces. Tiene 27 habitaciones elegantes que dan a terrazas con vistas a los jardines y la piscina.",
+      "services": ["Piscina de agua salada", "Gimnasio", "Jardines", "Wi-Fi gratuito"],
+      "image": "/images/hoteles/hlangana-lodge.jpg",
+      "imageAlt": "Hlangana Lodge en Oudtshoorn"
+    },
+    {
+      "id": "knysna-log-inn",
+      "name": "Knysna Log-Inn Hotel",
+      "city": "Knysna",
+      "description": "Situado en el corazón de Knysna, combina encanto tradicional y confort moderno. Construido en 1998, refleja el patrimonio maderero de la zona con troncos de Yellowwood y vidrieras en su vestíbulo.",
+      "services": ["Piscina", "Sauna y jacuzzi", "Comedor en el lugar", "Bar"],
+      "image": "/images/hoteles/knysna-log-inn.jpg",
+      "imageAlt": "Knysna Log-Inn Hotel en Knysna"
+    },
+    {
+      "id": "protea-kruger-gate",
+      "name": "Protea Hotel by Marriott Kruger Gate",
+      "city": "Región de Kruger",
+      "description": "Ubicado a unos 100 metros de la puerta Paul Kruger del Parque Nacional Kruger. Ofrece habitaciones con aire acondicionado, televisión de pantalla plana, cafetera y Wi-Fi gratuito.",
+      "services": ["Piscina al aire libre", "Comedor en el lugar", "Gimnasio", "Spa"],
+      "image": "/images/hoteles/protea-kruger-gate.jpg",
+      "imageAlt": "Protea Hotel by Marriott Kruger Gate junto al Parque Kruger",
+      "pending": true,
+      "pendingNote": "El detalle de los días 7 y 8 indica «Kruger Park Hotel». Alojamiento pendiente de confirmación por el administrador."
+    },
+    {
+      "id": "graskop-hotel",
+      "name": "Graskop Hotel",
+      "city": "Graskop",
+      "description": "Ubicado en el corazón de Graskop, Mpumalanga, renovado desde su estilo original de los años setenta y hoy un establecimiento de arte boutique. Cuenta con 37 habitaciones con baño, algunas diseñadas por artistas sudafricanos contemporáneos.",
+      "services": ["Comedor", "Piscina", "Habitaciones de artistas", "Suites con jardín"],
+      "image": "/images/hoteles/graskop-hotel.jpg",
+      "imageAlt": "Graskop Hotel en la Ruta Panorama"
+    },
+    {
+      "id": "protea-balalaika",
+      "name": "Protea Hotel by Marriott Johannesburg Balalaika Sandton",
+      "city": "Johannesburgo",
+      "description": "Establecimiento de cuatro estrellas en Sandton, el principal distrito de negocios y entretenimiento de Johannesburgo. Cuenta con 330 habitaciones de estilo clásico con aire acondicionado, televisión de pantalla plana y Wi-Fi gratuito.",
+      "services": ["Piscinas", "Comedor en el lugar", "Gimnasio", "Instalaciones para conferencias"],
+      "image": "/images/hoteles/protea-balalaika.jpg",
+      "imageAlt": "Protea Hotel Balalaika Sandton en Johannesburgo",
+      "pending": true,
+      "pendingNote": "El detalle de los días 10 y 11 indica «Balalaika o equivalente». Alojamiento pendiente de confirmación por el administrador."
+    }
+  ],
+  "gallery": [
+    "sud-africa-hero",
+    "cape-town",
+    "cape-point",
+    "cango",
+    "knysna",
+    "tsitsikamma",
+    "kruger",
+    "panorama",
+    "johannesburg",
+    "soweto"
+  ],
+  "_notas_editoriales": [
+    "Fuente principal: archivo «Marilyn cotizacion sin cataratas no Durban.xlsx» (itinerario día por día).",
+    "No se publican precios, nombres de clientes, número de pasajeros, depósitos ni condiciones de pago.",
+    "Descripción general antigua que menciona Durban y cataratas: descartada por corresponder a otra versión del paquete.",
+    "Datos pendientes de confirmación: hoteles de Kruger y Johannesburgo, parada intermedia del día 10, precio público, fechas de futuros paquetes."
+  ]
+}

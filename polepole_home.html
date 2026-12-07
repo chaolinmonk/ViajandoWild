@@ -1,0 +1,324 @@
+<html>
+
+<head>
+
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="keywords" content="tours, safaris, accommodation, hikes, walks, adventures, sightseeing, world cup accomodation.">
+<meta name="description" content="Linking Businesses, ideas, information and things">
+<meta name="GENERATOR" content="Microsoft FrontPage 6.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>PolePoleMan.com</title>
+
+
+
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topnav {
+  max-width: 1050px;	
+  overflow: hidden;
+  height: 39px;
+  background-color: #333;
+}
+
+.topnav a {
+  float: left;
+  display: block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 12px 12px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.topnav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.topnav a.active {
+  background-color: #04AA6D;
+  color: white;
+}
+
+.topnav .icon {
+  display: none;
+}
+
+@media screen and (max-width: 600px) {
+  .topnav a:not(:first-child) {display: none;}
+  .topnav a.icon {
+    float: right;
+    display: block;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .topnav.responsive {position: relative;}
+  .topnav.responsive .icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .topnav.responsive a {
+    float: none;
+    display: block;
+    text-align: left;
+  }
+}
+</style>
+
+
+</head>
+
+<head>
+<link href="magicscroll.css" rel="stylesheet" type="text/css" media="screen"/>
+<script src="magicscroll.js" type="text/javascript"></script>
+
+
+
+
+<script>
+    var callbacks = {
+        onReady: function () {
+            console.log('onReady', arguments[0]);
+        },
+        onStop: function () {
+            console.log('onStop', arguments[0]);
+        },
+        onItemHover: function () {
+            console.log('onItemHover', arguments[0]);
+        },
+        onItemOut: function () {
+            console.log('onItemOut', arguments[0]);
+        },
+        onMoveStart: function () {
+            console.log('onMoveStart', arguments[0]);
+        },
+        onMoveEnd: function () {
+            console.log('onMoveEnd', arguments[0]);
+        }
+    };
+
+    var MagicScrollOptions = {};
+    magicJS.extend(MagicScrollOptions, callbacks);
+
+    function isDefaultOption(o) {
+        return magicJS.$A(magicJS.$(o).byTag('option')).filter(function(opt){
+            return opt.selected && opt.defaultSelected;
+        }).length > 0;
+    }
+
+    function toOptionValue(v) {
+        if ( /^(true|false)$/.test(v) ) {
+            return 'true' === v;
+        }
+        if ( /^[0-9]{1,}$/i.test(v) ) {
+            return parseInt(v,10);
+        }
+        return v;
+    }
+
+    function makeOptions(optType) {
+        var  value = null, isDefault = true, newParams = Array(), newParamsS = '', options = {};
+        magicJS.$(magicJS.$A(magicJS.$(optType).getElementsByTagName("INPUT"))
+            .concat(magicJS.$A(magicJS.$(optType).getElementsByTagName('SELECT'))))
+            .forEach(function(param){
+                value = ('checkbox'==param.type) ? param.checked.toString() : param.value;
+
+                isDefault = ('checkbox'==param.type) ? value == param.defaultChecked.toString() :
+                    ('SELECT'==param.tagName) ? isDefaultOption(param) : value == param.defaultValue;
+
+                if ( null !== value && !isDefault) {
+                    options[param.name] = toOptionValue(value);
+                }
+        });
+
+        magicJS.extend(options, callbacks);
+        return options;
+    }
+
+    function updateScriptCode() {
+        var code = '&lt;script&gt;\nvar MagicScrollOptions = ';
+        code += JSON.stringify(MagicScrollOptions, null, 2).replace(/\"(\w+)\":/g,"$1:")+';';
+        code += '\n&lt;/script&gt;';
+
+        magicJS.$('app-code-sample-script').changeContent(code);
+    }
+
+    function updateInlineCode() {
+        var code = '&lt;div class="MagicScroll" data-options="';
+        code += JSON.stringify(MagicScrollOptions).replace(/\"(\w+)\":(?:\"([^"]+)\"|([^,}]+))(,)?/g, "$1: $2$3; ").replace(/\{([^{}]*)\}/,"$1").replace(/\s*$/,'');
+        code += '"&gt;';
+
+        magicJS.$('app-code-sample-inline').changeContent(code);
+    }
+
+    function applySettings() {
+        MagicScroll.stop('scroll-1');
+        MagicScrollOptions = makeOptions('params');
+        MagicScroll.start('scroll-1');
+        updateScriptCode();
+        updateInlineCode();
+        try {
+            prettyPrint();
+        } catch(e) {}
+    }
+
+
+</script>
+</head>
+
+
+
+
+<!--<body topmargin="0" leftmargin="0" bgcolor="#000000" link="#FFFFFF" vlink="#FFFFFF" alink="#FFFFFF"> //-->
+<body topmargin="0" leftmargin="0" link="" background="photos/15.jpg" style="background-image: url('photos/15.jpg')">
+
+<div align="center">
+&nbsp;<div align="center">
+	<table border="0" width="1050" cellspacing="0" cellpadding="0" bgcolor="#CC6600">
+		<tr>
+			<td width="250">
+			<blockquote>
+				<p align="center"><font face="Arial"><b>Welcome to my portal<br>
+				</b></font><font face="Arial" size="2"><br>I am a multi-talented person that enjoys life and his kills.<br>
+				<br>
+				<a href="polepoletours/index.htm" style="text-decoration: none">
+				<font color="#000000">Journey with me!</font></a></font></p>
+			</blockquote>
+			<p align="center">&nbsp;</td>
+			<td width="484">
+			<p align="center">
+		
+			
+			
+<a href="polepoletours/index.htm" ONMOUSEOVER='rollover1.src="manywebbspics/polepolemanlogo2.jpg"' ONMOUSEOUT='rollover1.src="manywebbspics/polepolemanlogo.jpg"'>
+<img border="0" src="manywebbspics/polepolemanlogo.jpg" name="rollover1"></a><br>
+			<font face="Arial" size="1">Swahili for slowly slowly =<b> 
+</b> 
+</font><b> 
+			<font face="Arial" size="2">Polepole</font></b><font face="Arial" size="1"> <font color="#FFFFFF">= Swahili para sin apuro. 
+</font>
+</font></p>
+			
+			<p align="center">
+		
+			
+			
+<b><font color="#FFFFFF" face="Arial">Marcos Solis-Peralta</font></b><font face="Arial" size="2" color="#FFFFFF"><br>
+e-mail:
+<a href="mailto:marcos@polepoleman.com?subject=Please Contact me" style="text-decoration: none">
+<font color="#FFFFFF">marcos@polepoleman.com</font></a><br>
+cell: +27 82 828 7674</font><font color="#FFFFFF" face="Arial"><b><br>
+<br>
+</font>
+<font size="2"><font face="Arial">Click on pictures to enter Polepoleman.com<br>
+</font><font color="#FFFFFF" face="Arial">Click en las Fotos para entrar a Polepoleman.com</font></font></b></td>
+			<td width="250">
+			<p align="center">
+<b>
+<font face="Arial" color="#FFFFFF">Bien Venidos a mi Portal</font></b></p>
+			<blockquote>
+				<p align="center"><font face="Arial" size="2" color="#FFFFFF">Soy una persona con muchos talentos 
+que le gusta vivir y aprovechar sus habilidades.<br><br>
+				<a href="polepoletours/index.htm" style="text-decoration: none">
+				<font color="#FFFFFF">Los invito a explorar conmigo!</font></a></font></blockquote>
+			</td>
+		</tr>
+	</table>
+</div>
+	
+<div class="topnav" id="myTopnav">
+  <a href="index.htm"  class="active">Tour with Me</a>
+  <a href="polepoletours/things.htm">South Africa</a>
+  <a href="photos/default.htm">Photos by Marcos</a>
+  <a href="dance/default.htm">Beautiful Dancing</a>
+  <a href="art/default.htm">Art by Marcos</a>
+  <a href="sentient/default.htm">IT Solutions</a>
+  <a href="polepoletours/stories.htm">My Sories</a>
+  <a href="africanartdealer/index.htm">African Art</a>
+  <a href="how were the pyramids built.pdf">Pyramids built?</a>
+  <a href="runing/default.htm">My running</a>
+	<p>&nbsp;</div>
+</div>
+
+<script>
+function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+}
+</script>
+
+
+<p><div align="center">
+
+<div class="MagicScroll" align="center" data-options="width: 1000; height: 310; speed: 1200; autoplay: 2500; mode: carousel; arrows: off; draggable: true; id=" >
+
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepole.jpg" src="manywebbspics/polepole.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolelogo.jpg" src="manywebbspics/polepolelogo.jpg" /></a>
+            <a href="art/default.htm"><img srcset="manywebbspics/art.jpg" src="manywebbspics/art.jpg" /></a>
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart5.jpg" src="manywebbspics/polepolestart5.jpg" /></a>
+            <a href="dance/default.htm"><img srcset="manywebbspics/dance.jpg" src="manywebbspics/dance.jpg" /></a>
+ 
+           <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart6.jpg" src="manywebbspics/polepolestart6.jpg" /></a>
+            <a href="photos/default.htm"><img srcset="manywebbspics/photoslogo.jpg" src="manywebbspics/photoslogo.jpg" /></a>
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart8.jpg" src="manywebbspics/polepolestart8.jpg" /></a>
+            <a href="sentient/default.htm"><img srcset="manywebbspics/sst.jpg" src="manywebbspics/sst.jpg" /></a>
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart11.jpg" src="manywebbspics/polepolestart11.jpg" /></a>
+            <a href="How were the pyramids built.pdf"><img srcset="manywebbspics/pyramids2.jpg" src="manywebbspics/pyramids2.jpg" /></a>
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolelogo.jpg" src="manywebbspics/polepolelogo.jpg" /></a>
+            <a href="africanartdealer/index.htm"><img srcset="manywebbspics/eunice.jpg" src="manywebbspics/eunice.jpg" /></a>
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart15.jpg" src="manywebbspics/polepolestart15.jpg" /></a>
+            <a href="polepoletours/sathings.htm"><img srcset="manywebbspics/samap4.jpg" src="manywebbspics/samap4.jpg" /></a>
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart17.jpg" src="manywebbspics/polepolestart17.jpg" /></a>
+            <a href="polepoletours/stories.htm"><img srcset="manywebbspics/marcosstories.jpg" src="manywebbspics/marcosstories.jpg" /></a>
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart19.jpg" src="manywebbspics/polepolestart19.jpg" /></a>
+            <a href="runing/default.htm"><img srcset="manywebbspics/run1.jpg" src="manywebbspics/run1.jpg" /></a>
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart3.jpg" src="manywebbspics/polepolestart3.jpg" /></a>
+
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart21.jpg" src="manywebbspics/polepolestart21.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart22.jpg" src="manywebbspics/polepolestart22.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart23.jpg" src="manywebbspics/polepolestart23.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart24.jpg" src="manywebbspics/polepolestart24.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepole.jpg" src="manywebbspics/polepole.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart9.jpg" src="manywebbspics/polepolestart9.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart12.jpg" src="manywebbspics/polepolestart12.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart13.jpg" src="manywebbspics/polepolestart13.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart16.jpg" src="manywebbspics/polepolestart16.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolelogo.jpg" src="manywebbspics/polepolelogo.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart20.jpg" src="manywebbspics/polepolestart20.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart4.jpg" src="manywebbspics/polepolestart4.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart7.jpg" src="manywebbspics/polepolestart7.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart10.jpg" src="manywebbspics/polepolestart10.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart14.jpg" src="manywebbspics/polepolestart14.jpg" /></a>
+            <a href="polepoletours/index.html"><img srcset="manywebbspics/polepolestart18.jpg" src="manywebbspics/polepolestart18.jpg" /></a>
+
+</div>
+
+
+
+
+
+</p>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+# ViajandoWild — Sitio web completado
+
+## Cambios aplicados (marca + contacto)
+
+### De "Pole Pole Tours" a "ViajandoWild"
+
+| Archivo | Qué cambió |
+|---|---|
+| `data/site.json` | `brandName: "ViajandoWild"`, `whatsappNumber: "56934003592"`, `email: "info@viajandowild.cl"`, `website: "https://viajandowild.cl"` |
+| `src/app/layout.tsx` | `SITE_URL`, títulos Open Graph y JSON-LD actualizados |
+| `src/app/sitemap.ts` | `SITE_URL` actualizado |
+| `src/app/robots.ts` | `SITE_URL` actualizado |
+| `src/components/Header.tsx` | Texto "Pole Pole Tours" → "ViajandoWild" |
+| `src/app/contacto/page.tsx` | Título y descripción actualizados |
+| `src/app/galeria/page.tsx` | Título actualizado |
+| `src/app/sobre-el-guia/page.tsx` | Título actualizado |
+| `src/app/viajes/[slug]/page.tsx` | Título actualizado |
+| `src/lib/whatsapp.ts` | `WA_NUMBER = "56934003592"` |
+| `src/types.ts` | Comentario de número actualizado |
+| `scripts/verify_site.py` | Filtro `@polepoleman.com` → `@viajandowild.cl` |
+| `scripts/contact_sheets.py` | Reemplazo de dominio en rutas |
+| `README.md` | Documentación completa de la nueva marca |
+
+### Contacto actual
+- **WhatsApp:** +56 9 3400 3592 → hermana Marilyn Solis (Chile)
+- **Email:** info@viajandowild.cl
+- **Sitio:** https://viajandowild.cl
+
+### Sin contenido polepoleman.com
+- `src/`: 0 coincidencias
+- `data/`: 0 coincidencias
+- Los únicos archivos que aún mencionan `polepoleman.com` son:
+  - `scripts/crawl_polepole.py` — está **documentado como pendiente futuro** (el usuario dijo "olvida el crawler ... se hará en el futuro")
+  - Scripts internos de procesamiento de imágenes (actualizados para usar el nuevo dominio)
+
+### Build y verificación
+- `npm run build` ✅ — 11 páginas generadas
+- Sin referencias polepoleman.com en código fuente o datos
+- Listo para revisión visual móvil y confirmación de administradores sobre los 9 pendientes
+
+## Pendientes pendientes (9 items)
+
+1. Hoteles Kruger (días 7-8): «Kruger Park Hotel» vs «Protea Hotel by Marriott Kruger Gate»
+2. Hotel Johannesburgo (días 10-11): «Balalaika o equivalente» vs «Protea ... Balalaika Sandton»
+3. Parada intermedia día 10: sin nombre definido
+4. Marca y logotipo: monograma actual «VW», pendiente diseño definitivo
+5. Precio público: `priceStatus: "on_request"` hasta que el admin lo confirme
+6. Fechas futuras: paquete 10–21 abr 2027 publicado
+7. Redes sociales: vacías a propósito (sin enlaces no verificados)
+8. Fotografías definitivas: las actuales vienen del sitio anterior/Excel; resolución limitada (mayormente 680×480); recomendable sustituir por propias en alta resolución
+9. Crawler polepoleman.com: pendiente futuro (`scripts/crawl_polepole.py`); al ejecutarse, actualizar `place_images.py` y `data/gallery.json`
