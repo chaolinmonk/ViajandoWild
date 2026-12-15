@@ -48,7 +48,7 @@ const WHY_US = [
   { title: "Acompañamiento de un guía", text: "Un guía presente durante todo el recorrido, no solamente en algunos tramos." },
   { title: "Transporte y alojamiento organizados", text: "Vuelos regionales, traslados privados y hoteles coordinados de principio a fin." },
   { title: "Experiencias culturales y naturales", text: "Ciudades históricas, reservas naturales, safaris y encuentros locales." },
-  { title: "Comunicación en español", text: "Toda la información, las explicaciones y la atención en tu idioma." },
+  { title: "Comunicación en español y en inglés", text: "Toda la información, las explicaciones y la atención en tu idioma." },
 ];
 
 function FeatureIcon({ name, className = "h-6 w-6" }: { name: string; className?: string }) {
@@ -80,7 +80,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------------- HERO */}
       <section className="relative isolate flex min-h-[92vh] items-end overflow-hidden sm:min-h-[100vh]">
         <Image
-          src="/images/hero/hero-savanna.jpg"
+          src="/images/hero/hero-savanna v2.jpg"
           alt="Elefantes en la sabana africana al atardecer"
           fill
           priority
@@ -109,7 +109,7 @@ export default async function HomePage() {
           <Reveal delay={180}>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-sand-200/90 sm:text-lg">
               Viajes privados y personalizados por África, acompañados por un guía con experiencia y
-              atención en español.
+              atención en español y en inglés.
             </p>
           </Reveal>
 
@@ -298,7 +298,7 @@ export default async function HomePage() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
               eyebrow="Galería"
-              title="África, fotograma a fotograma"
+              title="África, a travéz del lente"
               description="Safaris, paisajes, costas, ciudades y experiencias recogidas en el camino."
             />
             <Reveal className="shrink-0">
