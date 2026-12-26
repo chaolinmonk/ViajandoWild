@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sobre el guía | ViajandoWild",
     description: "Más de 30 años acompañando viajeros por África, en español.",
+    images: [{ url: "/images/hero/og-cover.jpg", width: 680, height: 480, alt: "Safari al atardecer en África" }],
   },
 };
 

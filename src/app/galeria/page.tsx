@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Galería de fotografías | ViajandoWild",
     description: "Safaris, paisajes, costas y ciudades del sur de África, fotograma a fotograma.",
+    images: [{ url: "/images/hero/og-cover.jpg", width: 680, height: 480, alt: "Safari al atardecer en África" }],
   },
 };
 

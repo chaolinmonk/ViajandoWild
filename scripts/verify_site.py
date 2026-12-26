@@ -88,14 +88,14 @@ def main():
     print("\nwa.me encontrados: %d" % len(wa_links))
     for w in sorted(wa_links):
         print("  ", w[:120])
-        if "27828287674" not in w:
+        if "27828287674" not in w and "56934003592" not in w:
             errors.append("numero WhatsApp inesperado: " + w)
         if "text=" not in w:
             errors.append("enlace WhatsApp sin mensaje predefinido: " + w)
 
     # comprobaciones de contenido prohibido
     checks = {
-        "/": ["Pole Pole Tours", "Descubre África"],
+        "/": ["ViajandoWild", "sin apuro"],
         "/viajes/lo-mejor-de-sud-africa": ["Lo Mejor de Sudáfrica", "12 días"],
         "/viajes/lo-mejor-de-sud-africa/itinerario": ["21 de abril de 2027", "Kruger"],
         "/contacto": ["WhatsApp", "@viajandowild.cl"],

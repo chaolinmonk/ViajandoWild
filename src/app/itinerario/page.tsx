@@ -1,10 +1,10 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { getMainPackage } from "@/lib/content";
 
 export const revalidate = 60;
 
-/** El itinerario sin prefijo redirige al paquete publicado principal. */
+/** El itinerario sin prefijo redirige (308 permanente) al paquete publicado principal. */
 export default async function ItinerarioRoot() {
   const pkg = await getMainPackage();
-  redirect(pkg ? `/viajes/${pkg.slug}/itinerario` : "/viajes");
+  permanentRedirect(pkg ? `/viajes/${pkg.slug}/itinerario` : "/viajes");
 }

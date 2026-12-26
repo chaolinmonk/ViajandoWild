@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import JsonLd from "@/components/JsonLd";
 import { IconMail, IconPhone, IconPin, IconCalendar, IconCompass } from "@/components/icons";
 import { WhatsAppIcon } from "@/components/Footer";
 import { getContent } from "@/lib/content";
 import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
 
 export const revalidate = 60;
+
+const SITE_URL = "https://viajandowild.cl";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -17,6 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contacto | ViajandoWild",
     description: "Cuéntanos tu viaje soñado por África y preparamos una cotización personalizada.",
+    images: [{ url: "/images/hero/og-cover.jpg", width: 680, height: 480, alt: "Safari al atardecer en África" }],
   },
 };
 
@@ -71,6 +75,22 @@ export default async function ContactoPage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contacto | ViajandoWild",
+          url: `${SITE_URL}/contacto`,
+          inLanguage: "es",
+          about: {
+            "@type": "TravelAgency",
+            name: settings.brandName,
+            url: SITE_URL,
+            telephone: settings.whatsappDisplay,
+            email: settings.email,
+          },
+        }}
+      />
       <PageHero
         image="/images/gallery/atecer-cabo.jpg"
         alt="Atardecer sobre la costa de Sudáfrica"

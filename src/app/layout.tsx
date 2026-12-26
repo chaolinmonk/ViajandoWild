@@ -54,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: "ViajandoWild | Viajes privados por África",
       description:
         "Descubre África a tu ritmo: viajes privados y personalizados con guía en español.",
-      images: [{ url: "/images/hero/og-cover.jpg", width: 1200, height: 630, alt: "Safari al atardecer en África" }],
+      images: [{ url: "/images/hero/og-cover.jpg", width: 680, height: 480, alt: "Safari al atardecer en África" }],
     },
     twitter: {
       card: "summary_large_image",
@@ -97,23 +97,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer settings={settings} />
         <WhatsAppFloat url={wa} />
         <script
+          type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "TravelAgency",
             name: settings.brandName,
             description: settings.description,
             url: SITE_URL,
+            image: `${SITE_URL}/images/hero/og-cover.jpg`,
             email: settings.email,
             telephone: settings.whatsappDisplay,
             areaServed: ["South Africa"],
             knowsLanguage: ["es", "en"],
             founder: { "@type": "Person", name: "Marcos Solis-Peralta", jobTitle: "Guía turístico" },
-            offers: {
-              "@type": "Offer",
-              description: "Viajes privados y personalizados por África. Precio bajo consulta.",
-              priceCurrency: "USD",
-              price: "0",
-            },
           }) }}
         />
       </body>

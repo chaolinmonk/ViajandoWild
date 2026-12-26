@@ -10,8 +10,11 @@ import ItineraryTimeline from "@/components/ItineraryTimeline";
 import { IconArrowRight, IconBed, IconCalendar, IconPin } from "@/components/icons";
 import { getContent, getPackage } from "@/lib/content";
 import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+import JsonLd from "@/components/JsonLd";
 
 export const revalidate = 60;
+
+const SITE_URL = "https://viajandowild.cl";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -46,6 +49,18 @@ export default async function ItinerarioPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: "Viajes", item: `${SITE_URL}/viajes` },
+            { "@type": "ListItem", position: 3, name: pkg.name, item: `${SITE_URL}/viajes/${pkg.slug}` },
+            { "@type": "ListItem", position: 4, name: "Itinerario", item: `${SITE_URL}/viajes/${pkg.slug}/itinerario` },
+          ],
+        }}
+      />
       <PageHero
         image={pkg.heroImage}
         alt={pkg.heroAlt}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
 
 const NAV = [
   { href: "/", label: "Inicio" },
@@ -58,6 +59,9 @@ export default function Header({ lang }: Props) {
   }, [open]);
 
   const solid = scrolled || open || !isOverlay;
+
+  /** Oculto mientras no exista contenido en inglés. Cambiar a true para reactivar. */
+  const SHOW_LANG_BUTTON = false;
 
   const handleLangChange = (newLang: "es" | "en") => {
     try {
@@ -147,7 +151,7 @@ export default function Header({ lang }: Props) {
 
         <div className="flex items-center gap-3">
           <a
-            href="https://wa.me/27828287674"
+            href={waLink(WA_MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"
             className={`hidden rounded-full px-5 py-2.5 text-[0.8rem] font-semibold transition-all duration-300 sm:inline-flex ${
@@ -190,19 +194,21 @@ export default function Header({ lang }: Props) {
             </span>
           </button>
 
-          {/* Botón de cambio de idioma - solo en mobile y desktop */}
-          <button
-            type="button"
-            onClick={() => handleLangChange(lang === "es" ? "en" : "es")}
-            aria-label={lang === "es" ? "Cambiar a inglés" : "Cambiar a español"}
-            className={`rounded-full px-3 py-2 text-[0.7rem] font-medium transition-colors lg:ml-4 ${
-              solid
-                ? "border-forest-800/20 text-forest-900"
-                : "border-white/40 text-white"
-            }`}
-          >
-            {lang === "es" ? "EN" : "ES"}
-          </button>
+          {/* Botón de cambio de idioma - oculto hasta que exista contenido en inglés */}
+          {SHOW_LANG_BUTTON && (
+            <button
+              type="button"
+              onClick={() => handleLangChange(lang === "es" ? "en" : "es")}
+              aria-label={lang === "es" ? "Cambiar a inglés" : "Cambiar a español"}
+              className={`rounded-full px-3 py-2 text-[0.7rem] font-medium transition-colors lg:ml-4 ${
+                solid
+                  ? "border-forest-800/20 text-forest-900"
+                  : "border-white/40 text-white"
+              }`}
+            >
+              {lang === "es" ? "EN" : "ES"}
+            </button>
+          )}
         </div>
       </div>
 
@@ -233,7 +239,7 @@ export default function Header({ lang }: Props) {
             );
           })}
           <a
-            href="https://wa.me/27828287674"
+            href={waLink(WA_MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-2 rounded-xl bg-forest-800 px-4 py-3.5 text-center text-base font-semibold text-sand-100"
@@ -244,9 +250,4 @@ export default function Header({ lang }: Props) {
       </div>
     </header>
   );
-
-  // Función de cambio de idioma - debe estar fuera del componente por cómo JSX funciona
-  // pero la puse aquí para mantenerlo simple. Actually, this won't work as written.
-  // The handleLangChange function is defined inside the component but used in the button onClick.
-  // This should work because it's defined before the return.
 }

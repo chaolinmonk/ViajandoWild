@@ -8,6 +8,7 @@ import SectionHeading from "@/components/SectionHeading";
 import WhatsAppCTA from "@/components/WhatsAppCTA";
 import RouteMap from "@/components/RouteMap";
 import ItineraryTimeline from "@/components/ItineraryTimeline";
+import JsonLd from "@/components/JsonLd";
 import {
   IconArrowRight,
   IconBed,
@@ -25,6 +26,8 @@ import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
 
 export const revalidate = 60;
 
+const SITE_URL = "https://viajandowild.cl";
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -41,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${pkg.name} | ViajandoWild`,
       description: pkg.subtitle,
-      images: [{ url: pkg.heroImage, width: 1200, height: 630, alt: pkg.heroAlt }],
+      images: [{ url: pkg.heroImage, alt: pkg.heroAlt }],
     },
   };
 }
@@ -90,6 +93,17 @@ export default async function PaquetePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: "Viajes", item: `${SITE_URL}/viajes` },
+            { "@type": "ListItem", position: 3, name: pkg.name, item: `${SITE_URL}/viajes/${pkg.slug}` },
+          ],
+        }}
+      />
       <PageHero
         image={pkg.heroImage}
         alt={pkg.heroAlt}

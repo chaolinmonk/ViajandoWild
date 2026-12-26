@@ -5,6 +5,8 @@ import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
 export const metadata = {
   title: "Página no encontrada",
   robots: { index: false },
+  // Sin canonical: una URL 404 no debe declarar canónica (evita consolidar rutas inválidas).
+  alternates: { canonical: null },
 };
 
 export default async function NotFound() {

@@ -19,9 +19,12 @@ import {
 } from "@/components/icons";
 import { getContent, getPackage, formatDateLong } from "@/lib/content";
 import { waLink, WA_MESSAGES } from "@/lib/whatsapp";
+import JsonLd from "@/components/JsonLd";
 import type { GalleryImage } from "@/types";
 
 export const revalidate = 60;
+
+const SITE_URL = "https://viajandowild.cl";
 
 interface Props {
   params: Promise<{ slug: string; day: string }>;
@@ -40,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `Día ${d.day}: ${d.title}`,
       description: d.summary,
-      images: [{ url: d.heroImage, width: 1200, height: 630, alt: d.heroAlt }],
+      images: [{ url: d.heroImage, alt: d.heroAlt }],
     },
   };
 }
@@ -81,6 +84,19 @@ export default async function DiaPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: "Viajes", item: `${SITE_URL}/viajes` },
+            { "@type": "ListItem", position: 3, name: pkg.name, item: `${SITE_URL}/viajes/${pkg.slug}` },
+            { "@type": "ListItem", position: 4, name: "Itinerario", item: `${SITE_URL}/viajes/${pkg.slug}/itinerario` },
+            { "@type": "ListItem", position: 5, name: `Día ${d.day}`, item: `${SITE_URL}/viajes/${pkg.slug}/itinerario/${d.id}` },
+          ],
+        }}
+      />
       <PageHero
         image={d.heroImage}
         alt={d.heroAlt}
